@@ -1,0 +1,99 @@
+<div class="login-container">
+  <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(150deg,#0c2518 0%,#123524 50%,#1a4d32 100%);z-index:-1;"></div>
+  <div style="position:fixed;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(197,160,89,0.12) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>
+
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <a href="/"><img src="/images/logo.png" alt="MISC" height="70" class="mb-3" /></a>
+      <h5 class="fw-bold" style="color:#F9FAFB;">MISC Portal Login</h5>
+      <p class="small" style="color:rgba(249,250,251,0.55);">Markaz Integrated Studies Council</p>
+    </div>
+
+    <!-- Flash -->
+    {{> flash}}
+
+    <!-- Form -->
+    <form method="POST" action="/auth/login" novalidate>
+      <div class="mb-3">
+        <label for="username">Username / Reg. Number</label>
+        <div class="input-group">
+          <span class="input-group-text" style="background:rgba(249,250,251,0.1);border:1px solid rgba(249,250,251,0.22);border-right:none;">
+            <i class="fas fa-user" style="color:var(--gold-light, #d4b472);"></i>
+          </span>
+          <input type="text" class="form-control" id="username" name="username"
+            placeholder="Enter your username" autocomplete="username" required />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <span class="input-group-text" style="background:rgba(249,250,251,0.1);border:1px solid rgba(249,250,251,0.22);border-right:none;">
+            <i class="fas fa-lock" style="color:var(--gold-light, #d4b472);"></i>
+          </span>
+          <input type="password" class="form-control" id="password" name="password"
+            placeholder="Enter your password" autocomplete="current-password" required />
+          <span class="input-group-text" id="togglePwd" style="cursor:pointer;background:rgba(249,250,251,0.1);border:1px solid rgba(249,250,251,0.22);border-left:none;">
+            <i class="fas fa-eye" id="eyeIcon" style="color:rgba(249,250,251,0.4);"></i>
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold w-100 py-2 fw-semibold" style="font-size:0.95rem;">
+        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+      </button>
+    </form>
+
+    <!-- Role Guide -->
+    <div class="mt-4 p-3" style="background:rgba(249,250,251,0.06);border-radius:10px;border:1px solid rgba(249,250,251,0.1);">
+      <p class="text-center mb-2" style="color:rgba(249,250,251,0.5);font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Login Guide</p>
+      <div class="row g-2 text-center">
+        <div class="col-6">
+          <div style="font-size:0.7rem;color:rgba(249,250,251,0.5);">
+            <i class="fas fa-user-graduate me-1" style="color:#C5A059;"></i><strong style="color:rgba(249,250,251,0.8);">Students</strong><br>Reg. Number (e.g. MISC2501)
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="font-size:0.7rem;color:rgba(249,250,251,0.5);">
+            <i class="fas fa-chalkboard-teacher me-1" style="color:#C5A059;"></i><strong style="color:rgba(249,250,251,0.8);">Faculty</strong><br>Faculty ID (e.g. FAC0001)
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="font-size:0.7rem;color:rgba(249,250,251,0.5);">
+            <i class="fas fa-university me-1" style="color:#C5A059;"></i><strong style="color:rgba(249,250,251,0.8);">Institution</strong><br>Institution code
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="font-size:0.7rem;color:rgba(249,250,251,0.5);">
+            <i class="fas fa-user-shield me-1" style="color:#C5A059;"></i><strong style="color:rgba(249,250,251,0.8);">Admin</strong><br>Provided by system
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="/" style="color:rgba(249,250,251,0.45);font-size:0.78rem;text-decoration:none;">
+        <i class="fas fa-arrow-left me-1"></i>Back to Website
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const togglePwd = document.getElementById('togglePwd');
+  const pwdInput  = document.getElementById('password');
+  const eyeIcon   = document.getElementById('eyeIcon');
+  if (togglePwd) {
+    togglePwd.addEventListener('click', () => {
+      const isPass = pwdInput.type === 'password';
+      pwdInput.type = isPass ? 'text' : 'password';
+      eyeIcon.classList.toggle('fa-eye', !isPass);
+      eyeIcon.classList.toggle('fa-eye-slash', isPass);
+    });
+  }
+  // Style input-group to match glass
+  document.querySelectorAll('.login-card .input-group-text').forEach(el => {
+    el.style.color = 'rgba(249,250,251,0.4)';
+  });
+</script>

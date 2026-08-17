@@ -1,0 +1,23 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-calendar-check me-2" style="color:var(--gold);"></i>Camps & Events</h5>
+<div class="row g-3">
+  {{#each events}}
+  <div class="col-md-6">
+    <div class="event-card">
+      <div class="event-header">
+        <div class="d-flex justify-content-between align-items-start">
+          <h6 class="fw-bold mb-1">{{title}}</h6>
+          {{#if (lookup ../regMap (toString _id))}}<span class="badge bg-light text-dark" style="font-size:0.7rem;">{{(lookup ../regMap (toString _id)).total}} registered</span>{{/if}}
+        </div>
+        <small class="opacity-75">{{formatDate startDate 'short'}}</small>
+      </div>
+      <div class="p-3">
+        <p class="text-muted small mb-2">{{truncate description 80}}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <span>{{#if isFree}}<span class="event-free">Free</span>{{else}}<span class="event-fee">₹{{registrationFee}}</span>{{/if}}</span>
+          <a href="/institution/events/{{_id}}/registrations" class="btn btn-sm btn-gold"><i class="fas fa-users me-1"></i>Registrations</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{else}}<div class="col-12"><div class="portal-card p-5 text-center"><p class="text-muted">No active events.</p></div></div>{{/each}}
+</div>

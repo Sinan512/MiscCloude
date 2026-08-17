@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h5 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-newspaper me-2" style="color:var(--gold);"></i>My Articles</h5>
+  <a href="/student/articles/submit" class="btn btn-green btn-sm"><i class="fas fa-plus me-1"></i>Submit Article</a>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Title</th><th>Category</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead>
+      <tbody>
+        {{#each articles}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td>{{truncate title 50}}</td>
+          <td><span class="badge badge-green">{{category}}</span></td>
+          <td><span class="badge {{#if (eq status 'approved')}}bg-success{{else if (eq status 'pending')}}bg-warning text-dark{{else if (eq status 'rejected')}}bg-danger{{else}}bg-secondary{{/if}}">{{status}}</span></td>
+          <td style="font-size:0.8rem;">{{formatDate createdAt 'short'}}</td>
+          <td>{{#if (eq status 'approved')}}<a href="/journal/{{slug}}" class="btn btn-sm btn-outline-secondary" target="_blank"><i class="fas fa-external-link-alt"></i></a>{{else}}–{{/if}}</td>
+        </tr>
+        {{else}}<tr><td colspan="6" class="text-center text-muted py-4">No articles submitted yet.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

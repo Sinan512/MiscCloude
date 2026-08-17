@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h5 class="fw-bold mb-0" style="color:var(--green);">{{#if isNew}}Add Student{{else}}Edit Student{{/if}}</h5>
+  <a href="/institution/students" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="portal-card p-4">
+  <form method="POST" action="{{#if isNew}}/institution/students{{else}}/institution/students/{{student._id}}?_method=PUT{{/if}}" enctype="multipart/form-data" class="portal-form">
+    <div class="row g-3">
+      <div class="col-md-6"><label>Name (English) *</label><input type="text" name="nameEnglish" class="form-control" value="{{student.nameEnglish}}" required></div>
+      <div class="col-md-6"><label>Name (Arabic)</label><input type="text" name="nameArabic" class="form-control" dir="rtl" style="font-family:Amiri,serif;" value="{{student.nameArabic}}"></div>
+      <div class="col-md-6"><label>Father's Name</label><input type="text" name="fatherName" class="form-control" value="{{student.fatherName}}"></div>
+      <div class="col-md-6"><label>Mother's Name</label><input type="text" name="motherName" class="form-control" value="{{student.motherName}}"></div>
+      <div class="col-md-6"><label>Place (English)</label><input type="text" name="placeEnglish" class="form-control" value="{{student.placeEnglish}}"></div>
+      <div class="col-md-6"><label>Place (Arabic)</label><input type="text" name="placeArabic" class="form-control" dir="rtl" style="font-family:Amiri,serif;" value="{{student.placeArabic}}"></div>
+      <div class="col-md-4"><label>Date of Birth</label><input type="date" name="dob" class="form-control" value="{{formatDate student.dob 'input'}}"></div>
+      <div class="col-md-4"><label>Admission Year *</label><input type="number" name="admissionYear" class="form-control" value="{{student.admissionYear}}" required></div>
+      <div class="col-md-4"><label>Contact Number</label><input type="text" name="contactNumber" class="form-control" value="{{student.contactNumber}}"></div>
+      <div class="col-md-6"><label>Class *</label>
+        <select name="classId" class="form-select" required>
+          <option value="">Select Class</option>
+          {{#each classes}}<option value="{{_id}}">{{nameEnglish}} ({{name}})</option>{{/each}}
+        </select></div>
+      <div class="col-md-6"><label>Photo</label><input type="file" name="photo" class="form-control" accept="image/*"></div>
+    </div>
+    <div class="mt-4"><button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>{{#if isNew}}Register{{else}}Update{{/if}}</button></div>
+  </form>
+</div>

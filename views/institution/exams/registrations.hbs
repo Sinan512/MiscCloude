@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0" style="color:var(--green);">Registrations – {{exam.title}}</h5>
+  <a href="/institution/exams" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Student</th><th>Reg No.</th><th>Payment</th><th>Date</th></tr></thead>
+      <tbody>
+        {{#each registrations}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td>{{studentId.nameEnglish}}</td>
+          <td><span class="badge badge-green" style="font-size:0.7rem;">{{studentId.regNumber}}</span></td>
+          <td><span class="badge bg-{{paymentBadge paymentStatus}}">{{paymentStatus}}</span></td>
+          <td style="font-size:0.8rem;">{{formatDate registeredAt 'short'}}</td>
+        </tr>
+        {{else}}<tr><td colspan="5" class="text-center text-muted py-4">No registrations yet.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

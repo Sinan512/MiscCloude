@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-redo me-2" style="color:var(--gold);"></i>Revaluation Applications</h4>
+</div>
+<div class="admin-card">
+  <div class="table-responsive">
+    <table class="table admin-table mb-0">
+      <thead><tr><th>#</th><th>Student</th><th>Exam</th><th>Subject</th><th>Original</th><th>Revaluation</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each revaluations}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td>{{studentId.nameEnglish}}<br><small class="text-muted">{{studentId.regNumber}}</small></td>
+          <td>{{examId.title}}</td>
+          <td>{{subjectId.name}}</td>
+          <td>{{originalMarks}}</td>
+          <td>{{#if revaluatedMarks}}<strong>{{revaluatedMarks}}</strong>{{else}}<span class="text-muted">–</span>{{/if}}</td>
+          <td><span class="badge {{#if (eq status 'completed')}}bg-success{{else if (eq status 'under-review')}}bg-warning text-dark{{else}}bg-secondary{{/if}}">{{status}}</span></td>
+          <td>
+            {{#unless (eq status 'completed')}}
+            <button class="btn btn-sm btn-gold" data-bs-toggle="modal" data-bs-target="#revModal" data-id="{{_id}}" data-orig="{{originalMarks}}" data-subj="{{subjectId.name}}">Enter Marks</button>
+            {{/unless}}
+          </td>
+        </tr>
+        {{else}}<tr><td colspan="8" class="text-center text-muted py-4">No revaluation applications.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="revModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--green);"><h5 class="modal-title text-white">Enter Revaluation Marks</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <form id="revForm" method="POST">
+        <div class="modal-body">
+          <p class="mb-2"><strong>Subject:</strong> <span id="revSubject"></span></p>
+          <p class="mb-3"><strong>Original Marks:</strong> <span id="revOrig"></span></p>
+          <label class="form-label fw-semibold">Revaluation Marks</label>
+          <input type="number" name="revaluatedMarks" class="form-control" min="0" max="100" required>
+          <label class="form-label fw-semibold mt-2">Remarks</label>
+          <textarea name="remarks" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-green">Save Marks</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('revModal').addEventListener('show.bs.modal', e => {
+  const btn = e.relatedTarget;
+  document.getElementById('revSubject').textContent = btn.dataset.subj;
+  document.getElementById('revOrig').textContent = btn.dataset.orig;
+  document.getElementById('revForm').action = '/admin/revaluation/' + btn.dataset.id + '/marks';
+});
+</script>

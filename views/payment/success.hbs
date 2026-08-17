@@ -1,0 +1,24 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container" style="max-width:560px;">
+    <div class="glass-card p-5 text-center">
+      <div style="width:80px;height:80px;background:linear-gradient(135deg,#198754,#20c997);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+        <i class="fas fa-check text-white" style="font-size:2rem;"></i>
+      </div>
+      <h4 class="text-bg-color fw-bold mb-2">Payment Successful!</h4>
+      <p class="text-white-60 mb-4">Your payment has been processed successfully.</p>
+      <div class="receipt-card mb-4">
+        <div class="row g-2 text-start">
+          <div class="col-5 text-white-60 small">Receipt No.</div><div class="col-7 text-bg-color fw-semibold small">{{receiptNumber}}</div>
+          <div class="col-5 text-white-60 small">Transaction ID</div><div class="col-7 text-bg-color fw-semibold small" style="font-size:0.78rem;">{{txnid}}</div>
+          <div class="col-5 text-white-60 small">Amount</div><div class="col-7 text-bg-color fw-semibold">₹{{amount}}</div>
+          <div class="col-5 text-white-60 small">Purpose</div><div class="col-7 text-bg-color fw-semibold">{{purpose}}</div>
+        </div>
+      </div>
+      <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <a href="/student/payments" class="btn btn-gold"><i class="fas fa-receipt me-2"></i>Download Receipt</a>
+        <a href="/student/dashboard" class="btn btn-outline-light">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>

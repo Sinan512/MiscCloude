@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);">Monthly Report – {{monthName report.month}} {{report.year}}</h4>
+  <a href="/admin/reports" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="admin-card p-3">
+      <h6 class="fw-bold mb-3" style="color:var(--green);">Report Info</h6>
+      <table class="table table-sm table-borderless">
+        <tr><td class="text-muted small">Institution</td><td><strong>{{report.institutionId.name}}</strong></td></tr>
+        <tr><td class="text-muted small">Month</td><td>{{monthName report.month}} {{report.year}}</td></tr>
+        <tr><td class="text-muted small">Academic Year</td><td>{{report.academicYear}}</td></tr>
+        <tr><td class="text-muted small">Students</td><td>{{report.studentStrength}}</td></tr>
+        <tr><td class="text-muted small">Classes Held</td><td>{{report.totalClassesHeld}} / {{report.totalWorkingDays}} days</td></tr>
+        <tr><td class="text-muted small">Avg Attendance</td><td>{{report.averageAttendance}}%</td></tr>
+        <tr><td class="text-muted small">Status</td><td><span class="badge {{#if (eq report.status 'acknowledged')}}bg-success{{else}}bg-warning text-dark{{/if}}">{{report.status}}</span></td></tr>
+        <tr><td class="text-muted small">Submitted</td><td>{{formatDate report.submittedAt 'short'}}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="admin-card p-3 mb-3">
+      <h6 class="fw-bold mb-2" style="color:var(--green);">Report Details</h6>
+      {{#each fields}}<div class="mb-3"><label class="text-muted small fw-semibold">{{label}}</label><p class="mb-0" style="white-space:pre-wrap;">{{value}}</p></div>{{/each}}
+      <div class="mb-2"><label class="text-muted small fw-semibold">Events Conducted</label><p>{{report.eventsOrProgrammesConducted}}</p></div>
+      <div class="mb-2"><label class="text-muted small fw-semibold">Teacher Trainings</label><p>{{report.teacherTrainingsAttended}}</p></div>
+      <div class="mb-2"><label class="text-muted small fw-semibold">Academic Progress</label><p>{{report.academicProgress}}</p></div>
+      <div class="mb-2"><label class="text-muted small fw-semibold">Issues Faced</label><p>{{report.issuesFaced}}</p></div>
+      <div class="mb-2"><label class="text-muted small fw-semibold">Actions Taken</label><p>{{report.actionsTaken}}</p></div>
+      <div class="mb-2"><label class="text-muted small fw-semibold">Remarks</label><p>{{report.remarks}}</p></div>
+    </div>
+    {{#unless (eq report.status 'acknowledged')}}
+    <div class="admin-card p-3">
+      <h6 class="fw-bold mb-2" style="color:var(--green);">Acknowledge Report</h6>
+      <form method="POST" action="/admin/reports/{{report._id}}/acknowledge" class="admin-form">
+        <div class="mb-2"><label>Admin Remarks (optional)</label><textarea name="adminRemarks" class="form-control" rows="2">{{report.adminRemarks}}</textarea></div>
+        <button type="submit" class="btn btn-green"><i class="fas fa-check me-1"></i>Acknowledge</button>
+      </form>
+    </div>
+    {{/unless}}
+  </div>
+</div>

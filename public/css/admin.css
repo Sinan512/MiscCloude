@@ -1,0 +1,244 @@
+/* ── Admin CSS ── Colors: #F9FAFB(60%) #123524(30%) #C5A059(10%) ── */
+:root {
+  --bg:        #F9FAFB;
+  --green:     #123524;
+  --green-mid: #1a4d32;
+  --gold:      #C5A059;
+  --gold-lt:   #d4b472;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; }
+
+body.admin-body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--green);
+  margin: 0;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.admin-sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--green-dark, #0c2518) 0%, var(--green) 100%);
+  background: linear-gradient(180deg, #0c2518 0%, #123524 100%);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+  box-shadow: 4px 0 20px rgba(18,53,36,0.25);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(197,160,89,0.2);
+  background: rgba(0,0,0,0.15);
+}
+
+.sidebar-nav {
+  padding: 0.75rem 0;
+  flex: 1;
+}
+
+.nav-section {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(197,160,89,0.6);
+  padding: 0.9rem 1.1rem 0.3rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  color: rgba(249,250,251,0.78) !important;
+  text-decoration: none;
+  font-size: 0.86rem;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(197,160,89,0.14);
+  color: #fff !important;
+  border-left-color: var(--gold);
+}
+
+.sidebar-link i { width: 18px; text-align: center; font-size: 0.9rem; }
+
+/* ── Topbar ────────────────────────────────────────────────── */
+.admin-topbar {
+  background: var(--green);
+  height: 54px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(18,53,36,0.2);
+}
+
+/* ── Page Content ──────────────────────────────────────────── */
+#page-content-wrapper {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.admin-card {
+  background: #fff;
+  border: 1px solid rgba(18,53,36,0.09);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(18,53,36,0.07);
+  transition: all 0.25s ease;
+}
+
+.admin-card:hover {
+  box-shadow: 0 6px 24px rgba(18,53,36,0.12);
+}
+
+.admin-card .card-header {
+  background: linear-gradient(135deg, var(--green), #1a4d32);
+  color: #fff;
+  border-radius: 14px 14px 0 0;
+  padding: 0.9rem 1.25rem;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ── Stat Cards ────────────────────────────────────────────── */
+.admin-stat {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.4rem;
+  border: 1px solid rgba(18,53,36,0.08);
+  box-shadow: 0 2px 12px rgba(18,53,36,0.06);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--green);
+}
+
+.admin-stat.gold::before { background: var(--gold); }
+.admin-stat.red::before  { background: #dc3545; }
+.admin-stat.blue::before { background: #0d6efd; }
+
+.admin-stat .stat-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+
+.admin-stat .stat-lbl { font-size: 0.8rem; color: #6c757d; margin-top: 0.2rem; }
+.admin-stat .stat-icon {
+  font-size: 2rem;
+  color: rgba(18,53,36,0.12);
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ── Tables ────────────────────────────────────────────────── */
+.admin-table {
+  font-size: 0.86rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-table thead th {
+  background: var(--green) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+  border: none;
+  padding: 0.8rem 1rem;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid rgba(18,53,36,0.06);
+  transition: background 0.15s ease;
+}
+
+.admin-table tbody tr:hover { background: rgba(197,160,89,0.06); }
+.admin-table td { padding: 0.75rem 1rem; vertical-align: middle; color: var(--green); }
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.admin-form .form-control,
+.admin-form .form-select {
+  border: 1.5px solid rgba(18,53,36,0.18);
+  border-radius: 9px;
+  color: var(--green);
+  font-size: 0.88rem;
+  transition: all 0.25s ease;
+}
+
+.admin-form .form-control:focus,
+.admin-form .form-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(18,53,36,0.12);
+  color: var(--green);
+}
+
+.admin-form label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.3rem;
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.badge-green { background: var(--green) !important; color: #fff; }
+.badge-gold  { background: var(--gold)  !important; color: #fff; }
+
+/* ── Moderation Table ──────────────────────────────────────── */
+.mod-table th { background: var(--green) !important; color: #fff !important; }
+.mod-table input[type=number] {
+  width: 80px;
+  border: 1.5px solid rgba(18,53,36,0.2);
+  border-radius: 7px;
+  text-align: center;
+  font-size: 0.88rem;
+  padding: 4px 6px;
+}
+
+/* ── Mark Entry ────────────────────────────────────────────── */
+.mark-input {
+  width: 80px;
+  border: 1.5px solid rgba(18,53,36,0.2);
+  border-radius: 7px;
+  text-align: center;
+  font-size: 0.88rem;
+  padding: 4px 6px;
+  transition: border-color 0.2s;
+}
+.mark-input:focus { border-color: var(--green); outline: none; }
+.mark-input.failed { border-color: #dc3545; background: #fff5f5; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.show { transform: translateX(0); }
+  #page-content-wrapper { margin-left: 0; }
+}

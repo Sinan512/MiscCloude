@@ -1,0 +1,262 @@
+/* ── Portal CSS (Student / Faculty / Institution) ── */
+:root {
+  --bg:        #F9FAFB;
+  --green:     #123524;
+  --green-mid: #1a4d32;
+  --gold:      #C5A059;
+  --gold-lt:   #d4b472;
+  --sidebar-w: 250px;
+}
+
+* { box-sizing: border-box; }
+
+body.portal-body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--green);
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.portal-sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0c2518 0%, var(--green) 100%);
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  box-shadow: 4px 0 20px rgba(18,53,36,0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-institution { background: linear-gradient(180deg, #0c2518 0%, #1a3d28 100%); }
+.sidebar-faculty      { background: linear-gradient(180deg, #0c1e30 0%, #123040 100%); }
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 0.85rem;
+  border-bottom: 1px solid rgba(197,160,89,0.2);
+  background: rgba(0,0,0,0.12);
+}
+
+.sidebar-nav {
+  padding: 0.5rem 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-section {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(197,160,89,0.55);
+  padding: 0.8rem 0.9rem 0.25rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  color: rgba(249,250,251,0.76) !important;
+  text-decoration: none;
+  font-size: 0.84rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(197,160,89,0.15);
+  color: #fff !important;
+  border-left-color: var(--gold);
+}
+.sidebar-link i { width: 17px; text-align: center; font-size: 0.88rem; }
+.tiny { font-size: 0.6rem; }
+
+/* ── Topbar ────────────────────────────────────────────────── */
+.portal-topbar {
+  background: var(--green);
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(18,53,36,0.18);
+}
+
+/* ── Page Content ──────────────────────────────────────────── */
+#page-content-wrapper {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Dashboard Cards ───────────────────────────────────────── */
+.portal-stat {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.3rem;
+  border: 1px solid rgba(18,53,36,0.08);
+  box-shadow: 0 2px 10px rgba(18,53,36,0.06);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.portal-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--green);
+}
+.portal-stat.gold::before { background: var(--gold); }
+.portal-stat.danger::before { background: #dc3545; }
+.portal-stat.info::before { background: #0dcaf0; }
+
+.portal-stat:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(18,53,36,0.12); }
+.portal-stat .s-num { font-size: 1.9rem; font-weight: 700; color: var(--green); }
+.portal-stat .s-lbl { font-size: 0.78rem; color: #6c757d; margin-top: 0.15rem; }
+.portal-stat .s-icon {
+  font-size: 2rem; color: rgba(18,53,36,0.1);
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+}
+
+/* ── Portal Card ───────────────────────────────────────────── */
+.portal-card {
+  background: #fff;
+  border: 1px solid rgba(18,53,36,0.08);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(18,53,36,0.06);
+}
+.portal-card .card-header {
+  background: linear-gradient(135deg, var(--green), #1a4d32);
+  color: #fff;
+  border-radius: 14px 14px 0 0;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ── Tables ────────────────────────────────────────────────── */
+.portal-table {
+  font-size: 0.85rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.portal-table thead th {
+  background: var(--green) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: none;
+  padding: 0.7rem 0.9rem;
+}
+.portal-table tbody tr { border-bottom: 1px solid rgba(18,53,36,0.06); }
+.portal-table tbody tr:hover { background: rgba(197,160,89,0.05); }
+.portal-table td { padding: 0.7rem 0.9rem; vertical-align: middle; }
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.portal-form .form-control,
+.portal-form .form-select {
+  border: 1.5px solid rgba(18,53,36,0.16);
+  border-radius: 9px;
+  color: var(--green);
+  font-size: 0.87rem;
+  transition: all 0.22s ease;
+}
+.portal-form .form-control:focus,
+.portal-form .form-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(18,53,36,0.1);
+}
+.portal-form label { font-size: 0.82rem; font-weight: 600; color: var(--green); }
+
+/* ── Event Card ────────────────────────────────────────────── */
+.event-card {
+  background: #fff;
+  border: 1px solid rgba(18,53,36,0.08);
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+.event-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(18,53,36,0.12); }
+.event-card .event-header {
+  background: linear-gradient(135deg, var(--green), #1a4d32);
+  color: #fff;
+  padding: 1rem;
+}
+.event-card .event-fee {
+  background: rgba(197,160,89,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(197,160,89,0.3);
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.event-card .event-free {
+  background: rgba(25,135,84,0.12);
+  color: #198754;
+  border: 1px solid rgba(25,135,84,0.25);
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Mark Sheet Result ─────────────────────────────────────── */
+.result-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(18,53,36,0.1);
+}
+.result-header {
+  background: linear-gradient(135deg, var(--green), #1a4d32);
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+}
+.result-summary {
+  background: rgba(197,160,89,0.08);
+  border-top: 1px solid rgba(18,53,36,0.08);
+  padding: 1rem 1.5rem;
+}
+.mark-row-fail { background: #fff5f5; }
+.mark-row-fail td { color: #dc3545 !important; font-weight: 600; }
+
+/* ── WhatsApp Banner ───────────────────────────────────────── */
+.whatsapp-banner {
+  background: linear-gradient(135deg, #075e54, #25D366);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.25);
+}
+.whatsapp-banner i { font-size: 1.5rem; }
+.whatsapp-banner a { color: #fff; font-weight: 600; text-decoration: none; }
+
+/* ── Receipt / Hall Ticket ─────────────────────────────────── */
+.receipt-card {
+  border: 2px dashed var(--gold);
+  border-radius: 14px;
+  padding: 1.5rem;
+  background: rgba(197,160,89,0.04);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .portal-sidebar { transform: translateX(-100%); }
+  .portal-sidebar.show { transform: translateX(0); }
+  #page-content-wrapper { margin-left: 0; }
+}

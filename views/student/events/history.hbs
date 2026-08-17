@@ -1,0 +1,25 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-history me-2" style="color:var(--gold);"></i>My Event Registrations</h5>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Event</th><th>Date</th><th>Fee</th><th>Status</th><th>Registered</th><th>Receipt</th></tr></thead>
+      <tbody>
+        {{#each registrations}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td><strong>{{eventId.title}}</strong></td>
+          <td>{{formatDate eventId.startDate 'short'}}</td>
+          <td>{{#if (eq paymentStatus 'free')}}<span class="text-success">Free</span>{{else}}₹{{amountPaid}}{{/if}}</td>
+          <td><span class="badge bg-{{paymentBadge paymentStatus}}">{{paymentStatus}}</span></td>
+          <td style="font-size:0.8rem;">{{formatDate registeredAt 'short'}}</td>
+          <td>
+            {{#if (eq paymentStatus 'paid')}}
+            <a href="/student/events/{{_id}}/receipt" class="btn btn-sm btn-outline-secondary"><i class="fas fa-receipt"></i></a>
+            {{else}}–{{/if}}
+          </td>
+        </tr>
+        {{else}}<tr><td colspan="7" class="text-center text-muted py-4">No event registrations yet.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

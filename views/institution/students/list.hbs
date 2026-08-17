@@ -1,0 +1,37 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-user-graduate me-2" style="color:var(--gold);"></i>Students</h5>
+  <a href="/institution/students/new" class="btn btn-green btn-sm"><i class="fas fa-plus me-1"></i>Add Student</a>
+</div>
+<div class="portal-card p-3 mb-3">
+  <form class="row g-2 align-items-end" method="GET">
+    <div class="col-md-4"><label class="form-label small">Class</label>
+      <select name="classId" class="form-select form-select-sm">
+        <option value="">All Classes</option>
+        {{#each classes}}<option value="{{_id}}">{{nameEnglish}}</option>{{/each}}
+      </select></div>
+    <div class="col-md-5"><label class="form-label small">Search</label><input type="text" name="search" class="form-control form-control-sm" placeholder="Name or Reg No." value="{{filters.search}}"></div>
+    <div class="col-md-3"><button type="submit" class="btn btn-green btn-sm w-100">Filter</button></div>
+  </form>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Reg No.</th><th>Name</th><th>Class</th><th>Contact</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each students}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td><span class="badge badge-green" style="font-size:0.72rem;">{{regNumber}}</span></td>
+          <td>{{nameEnglish}}{{#if nameArabic}}<br><small style="font-family:Amiri,serif;color:#666;">{{nameArabic}}</small>{{/if}}</td>
+          <td>{{classId.nameEnglish}}</td>
+          <td>{{contactNumber}}</td>
+          <td>
+            <a href="/institution/students/{{_id}}" class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-eye"></i></a>
+            <a href="/institution/students/{{_id}}/edit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></a>
+          </td>
+        </tr>
+        {{else}}<tr><td colspan="6" class="text-center text-muted py-4">No students found.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

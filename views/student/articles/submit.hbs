@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h5 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-pen me-2" style="color:var(--gold);"></i>Submit Article</h5>
+  <a href="/student/articles" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="portal-card p-4">
+  <div class="alert alert-info border-0 mb-4" style="background:rgba(18,53,36,0.08);color:var(--green);"><i class="fas fa-info-circle me-2"></i>Your article will be reviewed by admin before being published.</div>
+  <form method="POST" action="/student/articles/submit" enctype="multipart/form-data" class="portal-form">
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label fw-semibold">Article Title *</label><input type="text" name="title" class="form-control" required placeholder="Enter article title"></div>
+      <div class="col-md-4"><label class="form-label fw-semibold">Category *</label>
+        <select name="category" class="form-select" required>
+          {{#each categories}}<option value="{{this}}">{{this}}</option>{{/each}}
+        </select></div>
+      <div class="col-md-8"><label class="form-label fw-semibold">Cover Image</label><input type="file" name="photo" class="form-control" accept="image/*"></div>
+      <div class="col-12"><label class="form-label fw-semibold">Short Excerpt</label><textarea name="excerpt" class="form-control" rows="2" placeholder="Brief summary (optional)"></textarea></div>
+      <div class="col-12"><label class="form-label fw-semibold">Content *</label><textarea name="content" class="form-control" rows="12" required placeholder="Write your article here... Arabic text is supported."></textarea></div>
+    </div>
+    <div class="mt-4"><button type="submit" class="btn btn-green px-4"><i class="fas fa-paper-plane me-2"></i>Submit for Review</button></div>
+  </form>
+</div>

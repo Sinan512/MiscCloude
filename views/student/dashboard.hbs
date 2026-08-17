@@ -1,0 +1,59 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);">Welcome, {{student.nameEnglish}} <span class="badge badge-green ms-1" style="font-size:0.65rem;">{{student.regNumber}}</span></h5>
+
+{{#if student.institutionId.whatsappGroupLink}}
+<div class="whatsapp-banner mb-3">
+  <i class="fab fa-whatsapp"></i>
+  <div><strong>Official WhatsApp Group</strong><br><a href="{{student.institutionId.whatsappGroupLink}}" target="_blank">Join Group <i class="fas fa-external-link-alt ms-1" style="font-size:0.8rem;"></i></a></div>
+</div>
+{{/if}}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="portal-stat"><i class="fas fa-user s-icon"></i><div class="s-num">{{student.classId.nameEnglish}}</div><div class="s-lbl">My Class</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat gold"><i class="fas fa-university s-icon"></i><div class="s-num" style="font-size:0.9rem;">{{student.institutionId.name}}</div><div class="s-lbl">My Institution</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat"><i class="fas fa-calendar s-icon"></i><div class="s-num">{{student.admissionYear}}</div><div class="s-lbl">Admission Year</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat info"><i class="fas fa-calendar-check s-icon"></i><div class="s-num">{{activeEvents.length}}</div><div class="s-lbl">Active Events</div></div></div>
+</div>
+
+<div class="row g-4">
+  <!-- Upcoming Events -->
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Upcoming Camps & Seminars</div>
+      <div class="p-3">
+        {{#each activeEvents}}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div>
+            <strong style="font-size:0.9rem;">{{title}}</strong><br>
+            <small class="text-muted">{{formatDate startDate 'short'}} · {{#if isFree}}<span class="text-success">Free</span>{{else}}₹{{registrationFee}}{{/if}}</small>
+          </div>
+          {{#if isRegistered}}<span class="badge bg-success">Registered</span>
+          {{else}}<a href="/student/events" class="btn btn-sm btn-gold py-1 px-2" style="font-size:0.75rem;">Register</a>{{/if}}
+        </div>
+        {{else}}<p class="text-muted small py-2">No active events at the moment.</p>{{/each}}
+        <a href="/student/events" class="btn btn-sm btn-outline-secondary mt-2 w-100">View All Events</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Results -->
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-poll me-2"></i>Recent Results</div>
+      <div class="p-3">
+        {{#each recentResults}}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div>
+            <strong style="font-size:0.9rem;">{{examId.title}}</strong><br>
+            <small class="text-muted">{{examId.academicYear}}</small>
+          </div>
+          <div class="text-end">
+            <span class="badge {{#if (eq resultStatus 'ناجح')}}bg-success{{else if (eq resultStatus 'راسب')}}bg-danger{{else}}bg-warning text-dark{{/if}}" style="font-family:Amiri,serif;">{{resultStatus}}</span><br>
+            <small>{{toFixed percentage 1}}%</small>
+          </div>
+        </div>
+        {{else}}<p class="text-muted small py-2">No results available yet.</p>{{/each}}
+        <a href="/student/exams" class="btn btn-sm btn-outline-secondary mt-2 w-100">View All Exams</a>
+      </div>
+    </div>
+  </div>
+</div>

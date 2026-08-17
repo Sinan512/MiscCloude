@@ -1,0 +1,43 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><div class="hero-badge">Publications</div><h2 class="section-title">Journal & Publications</h2></div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <form method="GET" class="d-flex gap-2">
+          <input type="text" name="search" class="form-control" placeholder="Search articles..." value="{{search}}" style="background:rgba(249,250,251,0.1);border:1px solid rgba(249,250,251,0.2);color:#fff;">
+          <button type="submit" class="btn btn-gold px-3"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="col-md-6 d-flex gap-2 flex-wrap">
+        <a href="/journal" class="btn btn-sm {{#unless currentCategory}}btn-gold{{else}}btn-outline-light{{/unless}}">All</a>
+        {{#each categories}}<a href="/journal?category={{this}}" class="btn btn-sm {{#if (eq ../../currentCategory this)}}btn-gold{{else}}btn-outline-light{{/if}}">{{this}}</a>{{/each}}
+      </div>
+    </div>
+    <div class="row g-4">
+      {{#each articles}}
+      <div class="col-md-4">
+        <div class="article-card">
+          {{#if coverImageUrl}}<img src="{{coverImageUrl}}" class="card-img-top" alt="{{title}}">{{else}}<div class="card-img-top d-flex align-items-center justify-content-center" style="height:160px;background:linear-gradient(135deg,var(--green),#1a4d32);"><i class="fas fa-newspaper text-white" style="font-size:2.5rem;opacity:0.3;"></i></div>{{/if}}
+          <div class="card-body">
+            <span class="badge badge-gold mb-1" style="background:var(--gold)!important;">{{category}}</span>
+            <h6 class="card-title mt-1">{{truncate title 60}}</h6>
+            <p class="card-text">{{truncate excerpt 80}}</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <small class="text-white-60">{{authorName}}</small>
+            <a href="/journal/{{slug}}" class="btn btn-sm btn-gold py-1 px-2" style="font-size:0.75rem;">Read More</a>
+          </div>
+        </div>
+      </div>
+      {{else}}<div class="col-12 text-center py-5"><p class="text-bg-color opacity-60">No articles found.</p></div>{{/each}}
+    </div>
+    {{#if totalPages}}
+    <div class="d-flex justify-content-center gap-2 mt-4">
+      {{#if hasPrev}}<a href="/journal?page={{prevPage}}&category={{currentCategory}}&search={{search}}" class="btn btn-outline-light btn-sm">Prev</a>{{/if}}
+      <span class="btn btn-gold btn-sm">{{currentPage}} / {{totalPages}}</span>
+      {{#if hasNext}}<a href="/journal?page={{nextPage}}&category={{currentCategory}}&search={{search}}" class="btn btn-outline-light btn-sm">Next</a>{{/if}}
+    </div>
+    {{/if}}
+  </div>
+</section>

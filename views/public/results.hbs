@@ -1,0 +1,53 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container" style="max-width:700px;">
+    <div class="text-center mb-5"><div class="hero-badge">Results</div><h2 class="section-title">Check Your Result</h2></div>
+    <div class="glass-card p-4 mb-4">
+      <form method="GET" action="/examination/results" class="contact-form">
+        <div class="row g-3">
+          <div class="col-md-6"><label>Registration Number *</label><input type="text" name="regNumber" class="form-control" placeholder="e.g. MISC2501234" value="{{regNumber}}" required></div>
+          <div class="col-md-6"><label>Select Exam *</label>
+            <select name="examId" class="form-select" required>
+              <option value="">Choose Exam</option>
+              {{#each exams}}<option value="{{_id}}">{{title}} ({{academicYear}})</option>{{/each}}
+            </select></div>
+        </div>
+        <button type="submit" class="btn btn-gold mt-3 px-4 w-100"><i class="fas fa-search me-2"></i>Check Result</button>
+      </form>
+    </div>
+    {{#if notFound}}<div class="glass-card p-4 text-center"><i class="fas fa-search" style="font-size:2.5rem;color:rgba(249,250,251,0.3);"></i><p class="text-bg-color mt-3">No published result found for this registration number and exam.</p></div>{{/if}}
+    {{#if result}}
+    <div class="glass-card-white p-4">
+      <div style="background:linear-gradient(135deg,var(--green),#1a4d32);padding:1.2rem;border-radius:12px 12px 0 0;margin:-1.5rem -1.5rem 1.5rem;text-align:center;">
+        <h5 class="text-white fw-bold mb-1">{{result.examId.title}}</h5>
+        <p class="text-white opacity-75 mb-0 small">{{result.academicYear}}</p>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6"><small class="text-muted">Name</small><p class="fw-bold mb-0" style="color:var(--green);">{{student.nameEnglish}}</p></div>
+        <div class="col-6"><small class="text-muted">Reg. No.</small><p class="fw-bold mb-0" style="color:var(--green);">{{student.regNumber}}</p></div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mark-table">
+          <thead><tr><th>#</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+          <tbody>
+            {{#each result.marks}}
+            <tr class="{{#unless isPassed}}table-danger{{/unless}}">
+              <td>{{inc @index}}</td>
+              <td>{{subjectId.name}}</td>
+              <td class="{{#unless isPassed}}failed-mark{{/unless}}">{{#if isMalpractice}}<span style="font-family:Amiri,serif;">غش</span>{{else}}{{finalMarks}}/{{maxMarks}}{{/if}}</td>
+              <td><span style="font-family:Amiri,serif;font-size:0.88rem;">{{grade}}</span></td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3 rounded mt-2 d-flex gap-4 flex-wrap" style="background:rgba(18,53,36,0.06);">
+        <div><small class="text-muted">Total</small><p class="fw-bold mb-0" style="color:var(--green);">{{result.totalMarks}}/{{result.totalMaxMarks}}</p></div>
+        <div><small class="text-muted">Percentage</small><p class="fw-bold mb-0" style="color:var(--green);">{{toFixed result.percentage 2}}%</p></div>
+        <div><small class="text-muted">Grade</small><p class="fw-bold mb-0" style="font-family:Amiri,serif;color:var(--green);">{{result.overallGrade}}</p></div>
+        <div><small class="text-muted">Result</small><p class="fw-bold mb-0" style="font-family:Amiri,serif;color:{{#if (eq result.resultStatus 'ناجح')}}#198754{{else}}#dc3545{{/if}};">{{result.resultStatus}}</p></div>
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</section>

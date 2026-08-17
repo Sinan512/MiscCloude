@@ -1,0 +1,45 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-poll me-2" style="color:var(--gold);"></i>Exam Result</h5>
+<div class="result-card mb-4">
+  <div class="result-header">
+    <h5 class="mb-1">{{exam.title}}</h5>
+    <p class="mb-0 opacity-75">Academic Year: {{exam.academicYear}}</p>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-3">
+      <div class="col-md-4"><small class="text-muted">Student Name</small><p class="fw-bold mb-0">{{student.nameEnglish}}</p></div>
+      <div class="col-md-4"><small class="text-muted">Reg. Number</small><p class="fw-bold mb-0">{{student.regNumber}}</p></div>
+      <div class="col-md-4"><small class="text-muted">Class</small><p class="fw-bold mb-0">{{markSheet.classId.nameEnglish}}</p></div>
+    </div>
+    <div class="table-responsive">
+      <table class="table portal-table mark-table">
+        <thead><tr><th>#</th><th>Subject</th><th>Max</th><th>Marks</th><th>Grade</th></tr></thead>
+        <tbody>
+          {{#each markSheet.marks}}
+          <tr class="{{#unless isPassed}}mark-row-fail{{/unless}}">
+            <td>{{inc @index}}</td>
+            <td>{{subjectId.name}}<{{#if subjectId.nameArabic}}<br><small style="font-family:Amiri,serif;">{{subjectId.nameArabic}}</small>{{/if}}</td>
+            <td>{{maxMarks}}</td>
+            <td class="{{#unless isPassed}}failed-mark{{/unless}}">{{#if isMalpractice}}<span style="font-family:Amiri,serif;">غش</span>{{else}}{{finalMarks}}{{/if}}</td>
+            <td><span class="badge grade-badge" style="background:var(--green);">{{grade}}</span></td>
+          </tr>
+          {{/each}}
+        </tbody>
+        <tfoot>
+          <tr style="background:rgba(18,53,36,0.06);">
+            <td colspan="3" class="fw-bold">Total</td>
+            <td class="fw-bold">{{markSheet.totalMarks}} / {{markSheet.totalMaxMarks}}</td>
+            <td><span class="badge grade-badge" style="background:var(--gold);">{{markSheet.overallGrade}}</span></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="result-summary d-flex flex-wrap gap-4">
+      <div><small class="text-muted">Percentage</small><p class="fw-bold mb-0">{{toFixed markSheet.percentage 2}}%</p></div>
+      <div><small class="text-muted">Result</small><p class="fw-bold mb-0" style="font-family:Amiri,serif;">{{markSheet.resultStatus}}</p></div>
+      {{#if markSheet.rank}}<div><small class="text-muted">Rank</small><p class="fw-bold mb-0 text-warning">#{{markSheet.rank}}</p></div>{{/if}}
+      {{#if markSheet.isScholarship}}<div><small class="text-muted">Scholarship</small><p class="fw-bold mb-0 text-warning"><i class="fas fa-star me-1"></i>Eligible</p></div>{{/if}}
+    </div>
+  </div>
+</div>
+<a href="/student/exams/{{exam._id}}/result/pdf" class="btn btn-gold"><i class="fas fa-file-pdf me-2"></i>Download Mark Sheet PDF</a>
+<a href="/student/exams" class="btn btn-outline-secondary ms-2"><i class="fas fa-arrow-left me-1"></i>Back to Exams</a>

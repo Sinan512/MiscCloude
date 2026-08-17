@@ -1,0 +1,26 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-user me-2" style="color:var(--gold);"></i>My Profile</h5>
+<div class="row g-4">
+  <div class="col-md-3 text-center">
+    <div class="portal-card p-3">
+      {{#if student.photoUrl}}<img src="{{student.photoUrl}}" class="rounded-circle mb-3" width="110" height="110" style="object-fit:cover;border:4px solid var(--gold);">
+      {{else}}<div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:110px;height:110px;background:linear-gradient(135deg,var(--green),#1a4d32);"><i class="fas fa-user text-white" style="font-size:2.5rem;"></i></div>{{/if}}
+      <h6 class="fw-bold mb-0">{{student.nameEnglish}}</h6>
+      <p class="text-muted small" style="font-family:Amiri,serif;">{{student.nameArabic}}</p>
+      <span class="badge badge-green">{{student.regNumber}}</span>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="portal-card p-4">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="text-muted small">Father's Name</label><p class="fw-semibold mb-1">{{student.fatherName}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Mother's Name</label><p class="fw-semibold mb-1">{{student.motherName}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Place</label><p class="fw-semibold mb-1">{{student.placeEnglish}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Date of Birth</label><p class="fw-semibold mb-1">{{formatDate student.dob}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Class</label><p class="fw-semibold mb-1">{{student.classId.nameEnglish}} <span style="font-family:Amiri,serif;">({{student.classId.name}})</span></p></div>
+        <div class="col-md-6"><label class="text-muted small">Institution</label><p class="fw-semibold mb-1">{{student.institutionId.name}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Contact Number</label><p class="fw-semibold mb-1">{{student.contactNumber}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Admission Year</label><p class="fw-semibold mb-1">{{student.admissionYear}}</p></div>
+      </div>
+    </div>
+  </div>
+</div>

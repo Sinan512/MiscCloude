@@ -1,0 +1,41 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);">Welcome, {{faculty.nameEnglish}} <span class="badge badge-green ms-1" style="font-size:0.65rem;">{{faculty.facultyId}}</span></h5>
+{{#if institution.whatsappGroupLink}}
+<div class="whatsapp-banner mb-3"><i class="fab fa-whatsapp"></i><div><strong>MISC Academic WhatsApp Group</strong><br><a href="{{institution.whatsappGroupLink}}" target="_blank">Join Group</a></div></div>
+{{/if}}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="portal-stat"><i class="fas fa-university s-icon"></i><div class="s-num" style="font-size:0.9rem;">{{institution.name}}</div><div class="s-lbl">My Institution</div></div></div>
+  <div class="col-md-4"><div class="portal-stat gold"><i class="fas fa-id-badge s-icon"></i><div class="s-num">{{faculty.designation}}</div><div class="s-lbl">Designation</div></div></div>
+  <div class="col-md-4"><div class="portal-stat"><i class="fas fa-calendar s-icon"></i><div class="s-num">{{activeEvents.length}}</div><div class="s-lbl">Active Events</div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-book-open me-2"></i>Recent Syllabus Entries</div>
+      <div class="p-3">
+        {{#each recentSyllabus}}
+        <div class="border-bottom py-2">
+          <div class="d-flex justify-content-between">
+            <strong style="font-size:0.88rem;">{{subjectId.name}}</strong>
+            <small class="text-muted">{{formatDate date 'short'}}</small>
+          </div>
+          <p class="text-muted small mb-0">{{truncate topicCovered 60}}</p>
+        </div>
+        {{else}}<p class="text-muted small py-2">No entries yet.</p>{{/each}}
+        <a href="/faculty/syllabus" class="btn btn-sm btn-outline-secondary mt-2 w-100">Manage Syllabus</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Upcoming Events</div>
+      <div class="p-3">
+        {{#each activeEvents}}
+        <div class="border-bottom py-2">
+          <strong style="font-size:0.88rem;">{{title}}</strong><br>
+          <small class="text-muted">{{formatDate startDate 'short'}} · {{venue}}</small>
+        </div>
+        {{else}}<p class="text-muted small py-2">No active events.</p>{{/each}}
+      </div>
+    </div>
+  </div>
+</div>

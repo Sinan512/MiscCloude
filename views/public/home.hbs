@@ -1,0 +1,212 @@
+<script>document.body.classList.add('public-body');</script>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge animate-fade-up"><i class="fas fa-star me-1"></i>Markaz Integrated Studies Council</div>
+        <h1 class="hero-title animate-fade-up animate-delay-1">
+          Excellence Through<br><span class="text-gold">Integrated Education</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-up animate-delay-2">
+          Academic coordination body of Jamia Markaz — combining Islamic scholarship, modern education, skill development, and character formation.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4 animate-fade-up animate-delay-3">
+          <a href="/academics/admissions" class="btn btn-gold px-4 py-2">
+            <i class="fas fa-user-plus me-2"></i>Apply for Admission
+          </a>
+          <a href="/auth/login" class="btn btn-outline-light px-4 py-2">
+            <i class="fas fa-lock me-2"></i>Student Portal
+          </a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 mt-5 animate-fade-up animate-delay-3">
+          <div class="stat-card px-3 py-2" style="min-width:110px;">
+            <div class="stat-number" data-count="{{stats.totalStudents}}">0</div>
+            <div class="stat-label">Students</div>
+          </div>
+          <div class="stat-card px-3 py-2" style="min-width:110px;">
+            <div class="stat-number" data-count="{{stats.totalInstitutions}}">0</div>
+            <div class="stat-label">Institutions</div>
+          </div>
+          <div class="stat-card px-3 py-2" style="min-width:110px;">
+            <div class="stat-number" data-count="5">0</div>
+            <div class="stat-label">Academic Years</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="glass-card p-5 text-center" style="max-width:380px;width:100%;">
+          <img src="/images/logo.png" alt="MISC Logo" class="img-fluid mb-4" style="max-height:140px;" />
+          <h4 class="text-bg-color fw-bold mb-1">MISC Portal</h4>
+          <p class="text-white-60 small mb-4">Unified Academic Management System</p>
+          <a href="/auth/login" class="btn btn-gold w-100 py-2">
+            <i class="fas fa-sign-in-alt me-2"></i>Login to Portal
+          </a>
+          <div class="mt-3 small text-white-60">For Students · Faculty · Institutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About MISC -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="glass-breadcrumb mb-3"><a href="/">Home</a><span class="separator">/</span>About</div>
+        <h2 class="section-title left">About MISC</h2>
+        <p class="text-bg-color mt-3" style="opacity:0.82;line-height:1.9;font-size:0.95rem;">
+          Markaz Integrated Studies Council (MISC) is the academic coordination body of Jamia Markaz, established to integrate and oversee institutions and dars systems functioning directly under Jamia Markaz as well as those operating through academic collaboration.
+        </p>
+        <p class="text-bg-color mt-2" style="opacity:0.75;line-height:1.9;font-size:0.92rem;">
+          MISC provides a unified educational framework that combines Islamic scholarship, modern education, skill development, and character formation through centralized curriculum design, teacher training, examinations, and quality assurance.
+        </p>
+        <a href="/academics" class="btn btn-gold mt-3 px-4">
+          <i class="fas fa-arrow-right me-2"></i>Explore Academics
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {{#each features}}
+          <div class="col-md-6">
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fas {{icon}}"></i></div>
+              <h5>{{title}}</h5>
+              <p>{{desc}}</p>
+            </div>
+          </div>
+          {{else}}
+          <div class="col-md-6">
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+              <h5>Integrated Curriculum</h5>
+              <p>Combines Islamic and contemporary disciplines for holistic education.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+              <h5>Teacher Training</h5>
+              <p>Continuous professional development for educators across all campuses.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+              <h5>Centralized Exams</h5>
+              <p>Standardized assessment system ensuring quality and fairness.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fas fa-hands-praying"></i></div>
+              <h5>Character Formation</h5>
+              <p>Nurturing moral integrity, leadership, and social responsibility.</p>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-eye text-white fs-5"></i>
+            </div>
+            <h4 class="text-bg-color fw-bold mb-0">Our Vision</h4>
+          </div>
+          <p class="text-bg-color" style="opacity:0.8;line-height:1.9;font-size:0.92rem;">
+            To develop a generation of scholars and professionals who harmoniously combine Islamic values with contemporary knowledge, demonstrating academic excellence, spiritual integrity, leadership, and a global outlook.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-bullseye text-white fs-5"></i>
+            </div>
+            <h4 class="text-bg-color fw-bold mb-0">Our Mission</h4>
+          </div>
+          <ul class="text-bg-color ps-3" style="opacity:0.8;font-size:0.88rem;line-height:1.9;">
+            <li>Provide an integrated educational model combining Islamic and contemporary disciplines.</li>
+            <li>Ensure academic quality through standardized curricula and centralized assessment.</li>
+            <li>Promote excellence in teaching, research, and skill development.</li>
+            <li>Nurture students with strong moral character and social responsibility.</li>
+            <li>Prepare graduates for higher education, careers, and da'wah engagement.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Articles -->
+{{#if articles.length}}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">Latest Publications</h2>
+      <p class="text-white-60 mt-2 small">Articles and research from our scholars</p>
+    </div>
+    <div class="row g-4">
+      {{#each articles}}
+      <div class="col-md-4 animate-on-scroll">
+        <div class="article-card">
+          {{#if coverImageUrl}}
+          <img src="{{coverImageUrl}}" class="card-img-top" alt="{{title}}" />
+          {{else}}
+          <div class="card-img-top d-flex align-items-center justify-content-center" style="height:160px;background:linear-gradient(135deg,var(--green),#1a4d32);">
+            <i class="fas fa-newspaper text-white" style="font-size:2.5rem;opacity:0.4;"></i>
+          </div>
+          {{/if}}
+          <div class="card-body">
+            <span class="badge badge-gold mb-2">{{category}}</span>
+            <h6 class="card-title">{{truncate title 60}}</h6>
+            <p class="card-text">{{truncate excerpt 90}}</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center py-2">
+            <small class="text-white-60">{{authorName}}</small>
+            <a href="/journal/{{slug}}" class="btn btn-sm btn-gold py-1 px-2" style="font-size:0.75rem;">Read More</a>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="text-center mt-4">
+      <a href="/journal" class="btn btn-outline-light px-4">View All Publications</a>
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<!-- CTA -->
+<section class="py-5">
+  <div class="container">
+    <div class="glass-card p-5 text-center">
+      <h3 class="text-bg-color fw-bold mb-3">Ready to Join MISC?</h3>
+      <p class="text-white-60 mb-4">Access the integrated portal for exams, events, results and more.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="/academics/admissions" class="btn btn-gold px-4 py-2"><i class="fas fa-user-plus me-2"></i>Admissions</a>
+        <a href="/contact" class="btn btn-outline-light px-4 py-2"><i class="fas fa-envelope me-2"></i>Contact Us</a>
+        <a href="/auth/login" class="btn btn-outline-light px-4 py-2"><i class="fas fa-lock me-2"></i>Portal Login</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Update year for current footer
+document.querySelector && (document.querySelector('.current-year') || document.createElement('span')).textContent = new Date().getFullYear();
+// Counter animation runs from main.js
+</script>

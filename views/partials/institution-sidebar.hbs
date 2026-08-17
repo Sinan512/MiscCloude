@@ -1,0 +1,31 @@
+<div id="sidebar-wrapper" class="portal-sidebar sidebar-institution">
+  <div class="sidebar-brand">
+    <img src="/images/logo.png" alt="MISC" height="36" />
+    <div class="ms-2">
+      <div class="fw-bold text-white small">Institution</div>
+      <div class="tiny text-white-50">Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <a href="/institution/dashboard" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="/institution/profile" class="sidebar-link"><i class="fas fa-building"></i> Institution Profile</a>
+    <div class="nav-section">Students</div>
+    <a href="/institution/students" class="sidebar-link"><i class="fas fa-user-graduate"></i> Students</a>
+    <a href="/institution/students/new" class="sidebar-link"><i class="fas fa-user-plus"></i> Add Student</a>
+    <div class="nav-section">Examinations</div>
+    <a href="/institution/exams" class="sidebar-link"><i class="fas fa-file-alt"></i> Exam Registration</a>
+    <a href="/institution/results" class="sidebar-link"><i class="fas fa-poll"></i> Results</a>
+    <div class="nav-section">Events</div>
+    <a href="/institution/events" class="sidebar-link"><i class="fas fa-calendar-check"></i> Camps & Events</a>
+    <div class="nav-section">Reports</div>
+    <a href="/institution/reports" class="sidebar-link"><i class="fas fa-clipboard-list"></i> Monthly Reports</a>
+    <a href="/institution/reports/new" class="sidebar-link"><i class="fas fa-plus-circle"></i> Submit Report</a>
+    <div class="nav-section mt-auto">
+      <form action="/auth/logout" method="POST">
+        <button type="submit" class="sidebar-link btn btn-link w-100 text-start p-0 text-danger">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-university me-2" style="color:var(--gold);"></i>{{#if isNew}}Add Institution{{else}}Edit Institution{{/if}}</h4>
+  <a href="/admin/institutions" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="admin-card p-4">
+  <form method="POST" action="{{#if isNew}}/admin/institutions{{else}}/admin/institutions/{{institution._id}}?_method=PUT{{/if}}" enctype="multipart/form-data" class="admin-form">
+    <div class="row g-3">
+      <div class="col-md-6"><label>Name (English) *</label><input type="text" name="name" class="form-control" value="{{institution.name}}" required /></div>
+      <div class="col-md-6"><label>Name (Arabic)</label><input type="text" name="nameArabic" class="form-control" value="{{institution.nameArabic}}" dir="rtl" style="font-family:Amiri,serif;" /></div>
+      <div class="col-md-4"><label>Institution Code *</label><input type="text" name="code" class="form-control" value="{{institution.code}}" required /></div>
+      <div class="col-md-4"><label>Type</label>
+        <select name="type" class="form-select">
+          <option value="affiliated" {{selected institution.type 'affiliated'}}>Affiliated</option>
+          <option value="own" {{selected institution.type 'own'}}>Own Campus</option>
+        </select>
+      </div>
+      <div class="col-md-4"><label>Logo</label><input type="file" name="logo" class="form-control" accept="image/*" /></div>
+      <div class="col-md-6"><label>Phone</label><input type="text" name="phone" class="form-control" value="{{institution.phone}}" /></div>
+      <div class="col-md-6"><label>Email</label><input type="email" name="email" class="form-control" value="{{institution.email}}" /></div>
+      <div class="col-md-6"><label>Principal Name</label><input type="text" name="principalName" class="form-control" value="{{institution.principalName}}" /></div>
+      <div class="col-md-6"><label>WhatsApp Group Link</label><input type="url" name="whatsappGroupLink" class="form-control" value="{{institution.whatsappGroupLink}}" /></div>
+      <div class="col-12"><label>Address</label><textarea name="address" class="form-control" rows="2">{{institution.address}}</textarea></div>
+      {{#unless isNew}}<div class="col-md-3"><label>Active</label><div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="isActive" {{#if institution.isActive}}checked{{/if}} /><label class="form-check-label">Active</label></div></div>{{/unless}}
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>{{#if isNew}}Create{{else}}Update{{/if}}</button>
+      <a href="/admin/institutions" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

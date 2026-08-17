@@ -1,0 +1,47 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-book-open me-2" style="color:var(--gold);"></i>Subjects</h4>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="admin-card p-4">
+      <h6 class="fw-bold mb-3">Add New Subject</h6>
+      <form method="POST" action="/admin/subjects" class="admin-form">
+        <div class="mb-2"><label>Class *</label>
+          <select name="classId" class="form-select" required>
+            <option value="">Select Class</option>
+            {{#each classes}}<option value="{{_id}}">{{nameEnglish}} ({{name}})</option>{{/each}}
+          </select>
+        </div>
+        <div class="mb-2"><label>Subject Name (English) *</label><input type="text" name="name" class="form-control" required /></div>
+        <div class="mb-2"><label>Subject Name (Arabic)</label><input type="text" name="nameArabic" class="form-control" dir="rtl" style="font-family:Amiri,serif;" /></div>
+        <div class="mb-2"><label>Max Marks *</label><input type="number" name="maxMarks" class="form-control" value="100" min="1" required /></div>
+        <div class="mb-3"><label>Order</label><input type="number" name="order" class="form-control" value="1" min="1" /></div>
+        <button type="submit" class="btn btn-green w-100"><i class="fas fa-plus me-1"></i>Add Subject</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="admin-card">
+      <div class="table-responsive">
+        <table class="table admin-table mb-0">
+          <thead><tr><th>Class</th><th>Subject</th><th>Arabic</th><th>Max Marks</th><th>Actions</th></tr></thead>
+          <tbody>
+            {{#each subjects}}
+            <tr>
+              <td><span class="badge badge-green">{{classId.nameEnglish}}</span></td>
+              <td>{{name}}</td>
+              <td style="font-family:Amiri,serif;">{{nameArabic}}</td>
+              <td>{{maxMarks}}</td>
+              <td>
+                <form action="/admin/subjects/{{_id}}?_method=DELETE" method="POST" class="d-inline">
+                  <button class="btn btn-sm btn-outline-danger" data-confirm="Delete subject?"><i class="fas fa-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {{else}}<tr><td colspan="5" class="text-center text-muted py-4">No subjects yet.</td></tr>{{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

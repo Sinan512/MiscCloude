@@ -1,0 +1,17 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h5 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-building me-2" style="color:var(--gold);"></i>Institution Profile</h5>
+</div>
+<div class="portal-card p-4">
+  <form method="POST" action="/institution/profile?_method=PUT" enctype="multipart/form-data" class="portal-form">
+    <div class="row g-3">
+      <div class="col-md-6"><label>Institution Name</label><input type="text" name="name" class="form-control" value="{{institution.name}}"></div>
+      <div class="col-md-6"><label>Principal Name</label><input type="text" name="principalName" class="form-control" value="{{institution.principalName}}"></div>
+      <div class="col-md-6"><label>Phone</label><input type="text" name="phone" class="form-control" value="{{institution.phone}}"></div>
+      <div class="col-md-6"><label>Email</label><input type="email" name="email" class="form-control" value="{{institution.email}}"></div>
+      <div class="col-md-6"><label>WhatsApp Group Link</label><input type="url" name="whatsappGroupLink" class="form-control" value="{{institution.whatsappGroupLink}}"></div>
+      <div class="col-md-6"><label>Logo</label><input type="file" name="logo" class="form-control" accept="image/*"></div>
+      <div class="col-12"><label>Address</label><textarea name="address" class="form-control" rows="2">{{institution.address}}</textarea></div>
+    </div>
+    <div class="mt-4"><button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>Update Profile</button></div>
+  </form>
+</div>

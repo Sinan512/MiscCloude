@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-chart-bar me-2" style="color:var(--gold);"></i>Result Analytics</h4>
+</div>
+<div class="admin-card p-3 mb-4">
+  <form method="GET" action="/admin/analytics" class="row g-2 align-items-end">
+    <div class="col-md-5"><label class="form-label small fw-semibold">Select Exam</label>
+      <select name="examId" class="form-select">
+        <option value="">Choose an exam to view analytics</option>
+        {{#each exams}}<option value="{{_id}}" {{#if (eq ../../selectedExam (toString _id))}}selected{{/if}}>{{title}} ({{academicYear}})</option>{{/each}}
+      </select></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-green w-100">View</button></div>
+  </form>
+</div>
+{{#if analytics}}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="admin-stat"><div class="stat-num">{{analytics.total}}</div><div class="stat-lbl">Total Students</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat gold"><div class="stat-num">{{analytics.passPercent}}%</div><div class="stat-lbl">Pass Percentage</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat"><div class="stat-num">{{analytics.scholarships}}</div><div class="stat-lbl">Scholarship Holders</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat"><div class="stat-num">{{analytics.failed}}</div><div class="stat-lbl">Failed</div></div></div>
+</div>
+<!-- Rank Holders -->
+{{#if analytics.rankHolders.length}}
+<div class="admin-card p-3 mb-4">
+  <h6 class="fw-bold mb-3" style="color:var(--green);">🏆 Top Rank Holders – {{analytics.exam.classId.nameEnglish}}</h6>
+  <div class="row g-3">
+    {{#each analytics.rankHolders}}
+    <div class="col-md-4">
+      <div class="p-3 rounded text-center" style="background:{{#if (eq rank 1)}}linear-gradient(135deg,#FFD700,#FFA500){{else if (eq rank 2)}}linear-gradient(135deg,#C0C0C0,#A0A0A0){{else}}linear-gradient(135deg,#CD7F32,#A0522D){{/if}};color:#fff;">
+        <div style="font-size:1.5rem;">{{#if (eq rank 1)}}🥇{{else if (eq rank 2)}}🥈{{else}}🥉{{/if}}</div>
+        <strong>{{studentId.nameEnglish}}</strong>
+        <div>{{toFixed percentage 1}}%</div>
+        <small>{{institutionId.name}}</small>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}
+<!-- Institution Performance -->
+<div class="admin-card p-3">
+  <h6 class="fw-bold mb-3" style="color:var(--green);">Institution-wise Performance</h6>
+  <div class="table-responsive">
+    <table class="table admin-table mb-0">
+      <thead><tr><th>Institution</th><th>Students</th><th>Pass %</th><th>Scholarships</th></tr></thead>
+      <tbody>
+        {{#each analytics.instPerf}}
+        <tr><td>{{name}}</td><td>{{total}}</td>
+          <td><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="height:8px;"><div class="progress-bar bg-success" style="width:{{passPercent}}%;"></div></div><span>{{passPercent}}%</span></div></td>
+          <td><span class="badge badge-gold">{{scholarships}}</span></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{else}}
+<div class="admin-card p-5 text-center">
+  <i class="fas fa-chart-bar" style="font-size:3rem;color:var(--gold);opacity:0.4;"></i>
+  <p class="text-muted mt-3">Select an exam above to view analytics.</p>
+</div>
+{{/if}}

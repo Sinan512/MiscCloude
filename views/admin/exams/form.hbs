@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-file-alt me-2" style="color:var(--gold);"></i>{{#if isNew}}Create Exam{{else}}Edit Exam{{/if}}</h4>
+  <a href="/admin/exams" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="admin-card p-4">
+  <form method="POST" action="{{#if isNew}}/admin/exams{{else}}/admin/exams/{{exam._id}}?_method=PUT{{/if}}" class="admin-form">
+    <div class="row g-3">
+      <div class="col-md-8"><label>Exam Title *</label><input type="text" name="title" class="form-control" value="{{exam.title}}" required placeholder="e.g. Half-Yearly Examination 2025-26"></div>
+      <div class="col-md-4"><label>Academic Year *</label><input type="text" name="academicYear" class="form-control" value="{{exam.academicYear}}" required placeholder="e.g. 2025-26"></div>
+      <div class="col-md-6"><label>Exam Type *</label>
+        <select name="type" class="form-select" required>
+          <option value="">Select Type</option>
+          <option value="half-yearly">Half-Yearly Examination</option>
+          <option value="yearly">Yearly Examination</option>
+          <option value="hifz">Hifz Examination</option>
+          <option value="say">SAY Exam (Save A Year)</option>
+          <option value="revaluation">Revaluation</option>
+        </select></div>
+      <div class="col-md-6"><label>Class *</label>
+        <select name="classId" class="form-select" required>
+          <option value="">Select Class</option>
+          {{#each classes}}<option value="{{_id}}">{{nameEnglish}} ({{name}})</option>{{/each}}
+        </select></div>
+      <div class="col-md-3"><label>Exam Start Date</label><input type="date" name="startDate" class="form-control" value="{{formatDate exam.startDate 'input'}}"></div>
+      <div class="col-md-3"><label>Exam End Date</label><input type="date" name="endDate" class="form-control" value="{{formatDate exam.endDate 'input'}}"></div>
+      <div class="col-md-3"><label>Registration Start</label><input type="date" name="registrationStartDate" class="form-control" value="{{formatDate exam.registrationStartDate 'input'}}"></div>
+      <div class="col-md-3"><label>Registration End</label><input type="date" name="registrationEndDate" class="form-control" value="{{formatDate exam.registrationEndDate 'input'}}"></div>
+      <div class="col-md-3"><label>Hall Ticket Date</label><input type="date" name="hallTicketDate" class="form-control" value="{{formatDate exam.hallTicketDate 'input'}}"></div>
+      <div class="col-md-3"><label>Exam Fee (₹)</label><input type="number" name="fee" class="form-control" value="{{exam.fee}}" min="0" placeholder="0 for free"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>{{#if isNew}}Create Exam{{else}}Update Exam{{/if}}</button>
+      <a href="/admin/exams" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

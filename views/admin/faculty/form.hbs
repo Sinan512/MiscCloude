@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-chalkboard-teacher me-2" style="color:var(--gold);"></i>{{#if isNew}}Add Faculty{{else}}Edit Faculty{{/if}}</h4>
+  <a href="/admin/faculty" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="admin-card p-4">
+  <form method="POST" action="{{#if isNew}}/admin/faculty{{else}}/admin/faculty/{{faculty._id}}?_method=PUT{{/if}}" enctype="multipart/form-data" class="admin-form">
+    <div class="row g-3">
+      <div class="col-md-6"><label>Full Name (English) *</label><input type="text" name="nameEnglish" class="form-control" value="{{faculty.nameEnglish}}" required></div>
+      <div class="col-md-6"><label>Full Name (Arabic)</label><input type="text" name="nameArabic" class="form-control" dir="rtl" style="font-family:Amiri,serif;" value="{{faculty.nameArabic}}"></div>
+      <div class="col-md-6"><label>Place (English)</label><input type="text" name="placeEnglish" class="form-control" value="{{faculty.placeEnglish}}"></div>
+      <div class="col-md-6"><label>Place (Arabic)</label><input type="text" name="placeArabic" class="form-control" dir="rtl" style="font-family:Amiri,serif;" value="{{faculty.placeArabic}}"></div>
+      <div class="col-md-6"><label>Institution *</label>
+        <select name="institutionId" class="form-select" required>
+          <option value="">Select Institution</option>
+          {{#each institutions}}<option value="{{_id}}">{{name}}</option>{{/each}}
+        </select></div>
+      <div class="col-md-6"><label>Designation</label><input type="text" name="designation" class="form-control" value="{{faculty.designation}}"></div>
+      <div class="col-md-6"><label>Islamic Qualification</label><input type="text" name="islamicQualification" class="form-control" value="{{faculty.islamicQualification}}"></div>
+      <div class="col-md-6"><label>Academic Qualification</label><input type="text" name="academicQualification" class="form-control" value="{{faculty.academicQualification}}"></div>
+      <div class="col-md-4"><label>Joining Year</label><input type="number" name="joiningYear" class="form-control" value="{{faculty.joiningYear}}" min="1990" max="2099"></div>
+      <div class="col-md-4"><label>Contact Number</label><input type="text" name="contactNumber" class="form-control" value="{{faculty.contactNumber}}"></div>
+      <div class="col-md-4"><label>Photo</label><input type="file" name="photo" class="form-control" accept="image/*"></div>
+      <div class="col-12"><label>Previous Experience</label><textarea name="previousExperience" class="form-control" rows="2">{{faculty.previousExperience}}</textarea></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>{{#if isNew}}Add Faculty{{else}}Update{{/if}}</button>
+      <a href="/admin/faculty" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,27 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-file-alt me-2" style="color:var(--gold);"></i>Examinations</h5>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Exam</th><th>Class</th><th>Year</th><th>Fee</th><th>Deadline</th><th>Registered</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each exams}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td><strong>{{title}}</strong><br><small class="text-muted">{{examTypeLabel type}}</small></td>
+          <td>{{classId.nameEnglish}}</td>
+          <td>{{academicYear}}</td>
+          <td>{{#if fee}}₹{{fee}}{{else}}<span class="text-success">Free</span>{{/if}}</td>
+          <td style="font-size:0.8rem;">{{formatDate registrationEndDate 'short'}}</td>
+          <td><span class="badge badge-green">{{lookup ../examRegCount (toString _id)}}</span></td>
+          <td>
+            <form action="/institution/exams/{{_id}}/register" method="POST" class="d-inline">
+              <button class="btn btn-sm btn-green me-1" data-confirm="Register all eligible students?"><i class="fas fa-users me-1"></i>Bulk Register</button>
+            </form>
+            <a href="/institution/exams/{{_id}}/registrations" class="btn btn-sm btn-outline-secondary"><i class="fas fa-list"></i></a>
+          </td>
+        </tr>
+        {{else}}<tr><td colspan="8" class="text-center text-muted py-4">No active exams.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

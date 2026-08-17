@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-user-graduate me-2" style="color:var(--gold);"></i>Student Profile</h4>
+  <div class="d-flex gap-2">
+    <a href="/admin/students/{{student._id}}/edit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit me-1"></i>Edit</a>
+    <a href="/admin/students" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-3 text-center">
+    <div class="admin-card p-3">
+      {{#if student.photoUrl}}<img src="{{student.photoUrl}}" class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover;border:4px solid var(--gold);">
+      {{else}}<div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:120px;height:120px;background:linear-gradient(135deg,var(--green),#1a4d32);"><i class="fas fa-user text-white" style="font-size:3rem;"></i></div>{{/if}}
+      <h6 class="fw-bold">{{student.nameEnglish}}</h6>
+      <p class="text-muted small" style="font-family:Amiri,serif;">{{student.nameArabic}}</p>
+      <span class="badge badge-green fs-6">{{student.regNumber}}</span><br>
+      <small class="text-muted">Login: {{student.regNumber}}</small>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="admin-card p-4">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="text-muted small">Father's Name</label><p class="fw-semibold mb-1">{{student.fatherName}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Mother's Name</label><p class="fw-semibold mb-1">{{student.motherName}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Place</label><p class="fw-semibold mb-1">{{student.placeEnglish}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Date of Birth</label><p class="fw-semibold mb-1">{{formatDate student.dob}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Class</label><p class="fw-semibold mb-1">{{student.classId.nameEnglish}} <span style="font-family:Amiri,serif;">({{student.classId.name}})</span></p></div>
+        <div class="col-md-6"><label class="text-muted small">Institution</label><p class="fw-semibold mb-1">{{student.institutionId.name}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Admission Year</label><p class="fw-semibold mb-1">{{student.admissionYear}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Contact</label><p class="fw-semibold mb-1">{{student.contactNumber}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Status</label><p class="mb-1"><span class="badge {{#if student.isActive}}bg-success{{else}}bg-danger{{/if}}">{{#if student.isActive}}Active{{else}}Inactive{{/if}}</span></p></div>
+        <div class="col-md-6"><label class="text-muted small">Registered</label><p class="fw-semibold mb-1">{{formatDate student.createdAt}}</p></div>
+      </div>
+    </div>
+  </div>
+</div>

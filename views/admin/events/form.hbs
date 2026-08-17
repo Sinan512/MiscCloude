@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-calendar-plus me-2" style="color:var(--gold);"></i>{{#if isNew}}Create Event{{else}}Edit Event{{/if}}</h4>
+  <a href="/admin/events" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="admin-card p-4">
+  <form method="POST" action="{{#if isNew}}/admin/events{{else}}/admin/events/{{event._id}}?_method=PUT{{/if}}" enctype="multipart/form-data" class="admin-form">
+    <div class="row g-3">
+      <div class="col-md-8"><label>Event Title *</label><input type="text" name="title" class="form-control" value="{{event.title}}" required placeholder="e.g. Ufukh-02 Leadership Camp"></div>
+      <div class="col-md-4"><label>Registration Fee (₹)</label><input type="number" name="registrationFee" class="form-control" value="{{event.registrationFee}}" min="0" placeholder="0 for free"></div>
+      <div class="col-md-4"><label>Start Date *</label><input type="date" name="startDate" class="form-control" value="{{formatDate event.startDate 'input'}}" required></div>
+      <div class="col-md-4"><label>End Date</label><input type="date" name="endDate" class="form-control" value="{{formatDate event.endDate 'input'}}"></div>
+      <div class="col-md-4"><label>Last Date to Apply *</label><input type="date" name="lastDateToApply" class="form-control" value="{{formatDate event.lastDateToApply 'input'}}" required></div>
+      <div class="col-md-6"><label>Venue</label><input type="text" name="venue" class="form-control" value="{{event.venue}}" placeholder="Location of event"></div>
+      <div class="col-md-6"><label>WhatsApp Group Link</label><input type="url" name="whatsappGroupLink" class="form-control" value="{{event.whatsappGroupLink}}" placeholder="https://chat.whatsapp.com/..."></div>
+      <div class="col-12"><label>Description</label><textarea name="description" class="form-control" rows="3" placeholder="Event description, objectives...">{{event.description}}</textarea></div>
+      <div class="col-12"><label>Syllabus / Programme (Text)</label><textarea name="syllabusText" class="form-control" rows="3">{{event.syllabusText}}</textarea></div>
+      <div class="col-md-6"><label>Syllabus PDF (optional)</label><input type="file" name="syllabusFile" class="form-control" accept=".pdf"></div>
+      <div class="col-md-6"><label>Status</label>
+        <select name="status" class="form-select">
+          <option value="inactive" {{#if (eq event.status 'inactive')}}selected{{/if}}>Inactive (Hidden from students)</option>
+          <option value="active" {{#if (eq event.status 'active')}}selected{{/if}}>Active (Visible to students)</option>
+        </select></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-green px-4"><i class="fas fa-save me-2"></i>{{#if isNew}}Create Event{{else}}Update Event{{/if}}</button>
+      <a href="/admin/events" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

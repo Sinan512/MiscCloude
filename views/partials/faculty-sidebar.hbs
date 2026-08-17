@@ -1,0 +1,26 @@
+<div id="sidebar-wrapper" class="portal-sidebar sidebar-faculty">
+  <div class="sidebar-brand">
+    <img src="/images/logo.png" alt="MISC" height="36" />
+    <div class="ms-2">
+      <div class="fw-bold text-white small">Faculty</div>
+      <div class="tiny text-white-50">Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <a href="/faculty/dashboard" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="/faculty/profile" class="sidebar-link"><i class="fas fa-user-tie"></i> My Profile</a>
+    <div class="nav-section">Academic</div>
+    <a href="/faculty/mark-entry" class="sidebar-link"><i class="fas fa-pen-nib"></i> Mark Entry</a>
+    <a href="/faculty/syllabus" class="sidebar-link"><i class="fas fa-book-open"></i> Daily Syllabus</a>
+    <div class="nav-section">Journal</div>
+    <a href="/faculty/articles" class="sidebar-link"><i class="fas fa-newspaper"></i> My Articles</a>
+    <a href="/faculty/articles/submit" class="sidebar-link"><i class="fas fa-plus-circle"></i> Submit Article</a>
+    <div class="nav-section mt-auto">
+      <form action="/auth/logout" method="POST">
+        <button type="submit" class="sidebar-link btn btn-link w-100 text-start p-0 text-danger">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

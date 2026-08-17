@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-university me-2" style="color:var(--gold);"></i>Institutions</h4>
+  <a href="/admin/institutions/new" class="btn btn-green btn-sm"><i class="fas fa-plus me-1"></i>Add Institution</a>
+</div>
+<div class="admin-card">
+  <div class="table-responsive">
+    <table class="table admin-table mb-0">
+      <thead><tr><th>#</th><th>Name</th><th>Code</th><th>Type</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {{#each institutions}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td><strong>{{name}}</strong>{{#if nameArabic}}<br><small class="text-muted" style="font-family:Amiri,serif;">{{nameArabic}}</small>{{/if}}</td>
+          <td><span class="badge badge-green">{{code}}</span></td>
+          <td><span class="badge {{#if (eq type 'own')}}bg-primary{{else}}bg-secondary{{/if}}">{{type}}</span></td>
+          <td>{{phone}}</td>
+          <td><span class="badge {{#if isActive}}bg-success{{else}}bg-danger{{/if}}">{{#if isActive}}Active{{else}}Inactive{{/if}}</span></td>
+          <td>
+            <a href="/admin/institutions/{{_id}}/edit" class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-edit"></i></a>
+            <form action="/admin/institutions/{{_id}}?_method=DELETE" method="POST" class="d-inline">
+              <button class="btn btn-sm btn-outline-danger" data-confirm="Delete {{name}}?"><i class="fas fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {{else}}<tr><td colspan="7" class="text-center text-muted py-4">No institutions found.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

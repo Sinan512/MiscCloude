@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-layer-group me-2" style="color:var(--gold);"></i>Classes</h4>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="admin-card p-4">
+      <h6 class="fw-bold mb-3">Add New Class</h6>
+      <form method="POST" action="/admin/classes" class="admin-form">
+        <div class="mb-2"><label>Arabic Name</label><input type="text" name="name" class="form-control" dir="rtl" style="font-family:Amiri,serif;" placeholder="السنة الأولى" required /></div>
+        <div class="mb-2"><label>English Name</label><input type="text" name="nameEnglish" class="form-control" placeholder="Year 1" required /></div>
+        <div class="mb-3"><label>Order</label><input type="number" name="order" class="form-control" value="1" min="1" /></div>
+        <button type="submit" class="btn btn-green w-100"><i class="fas fa-plus me-1"></i>Add Class</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="admin-card">
+      <div class="table-responsive">
+        <table class="table admin-table mb-0">
+          <thead><tr><th>Order</th><th>Arabic</th><th>English</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {{#each classes}}
+            <tr>
+              <td>{{order}}</td>
+              <td style="font-family:Amiri,serif;font-size:1.05rem;">{{name}}</td>
+              <td>{{nameEnglish}}</td>
+              <td><span class="badge {{#if isActive}}bg-success{{else}}bg-secondary{{/if}}">{{#if isActive}}Active{{else}}Inactive{{/if}}</span></td>
+              <td>
+                <form action="/admin/classes/{{_id}}?_method=DELETE" method="POST" class="d-inline">
+                  <button class="btn btn-sm btn-outline-danger" data-confirm="Delete this class?"><i class="fas fa-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {{else}}<tr><td colspan="5" class="text-center text-muted py-4">No classes yet.</td></tr>{{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

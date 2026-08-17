@@ -1,0 +1,31 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0" style="color:var(--green);">Mark Entry – {{exam.title}}</h5>
+  <div class="d-flex gap-2">
+    <button id="saveFacultyMarks" class="btn btn-green btn-sm" data-exam-id="{{exam._id}}"><i class="fas fa-save me-1"></i>Save Marks</button>
+    <a href="/faculty/mark-entry" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+  </div>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0" style="font-size:0.82rem;">
+      <thead>
+        <tr>
+          <th style="min-width:150px;">Student</th>
+          <th>Reg No.</th>
+          {{#each subjects}}<th style="min-width:85px;">{{name}}<br><small style="font-size:0.65rem;opacity:0.7;">Max: {{maxMarks}}</small></th>{{/each}}
+        </tr>
+      </thead>
+      <tbody>
+        {{#each students}}
+        <tr data-student-id="{{_id}}">
+          <td>{{nameEnglish}}</td>
+          <td><span class="badge badge-green" style="font-size:0.68rem;">{{regNumber}}</span></td>
+          {{#each ../subjects}}
+          <td><input type="number" class="mark-input" data-subject-id="{{_id}}" data-max="{{maxMarks}}" min="0" max="{{maxMarks}}" value="0" style="width:68px;padding:3px 5px;font-size:0.8rem;border:1.5px solid #ddd;border-radius:6px;"></td>
+          {{/each}}
+        </tr>
+        {{else}}<tr><td colspan="20" class="text-center text-muted py-4">No registered students.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

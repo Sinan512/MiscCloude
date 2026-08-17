@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-file-alt me-2" style="color:var(--gold);"></i>{{exam.title}}</h4>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/admin/exams/{{exam._id}}/marks" class="btn btn-sm btn-green"><i class="fas fa-pen-nib me-1"></i>Mark Entry</a>
+    <a href="/admin/exams/{{exam._id}}/results" class="btn btn-sm btn-gold"><i class="fas fa-poll me-1"></i>Results</a>
+    <a href="/admin/exams/{{exam._id}}/halltickets" class="btn btn-sm btn-outline-secondary"><i class="fas fa-id-card me-1"></i>Hall Tickets</a>
+    {{#unless exam.isPublished}}
+    <form action="/admin/exams/{{exam._id}}/publish" method="POST" class="d-inline">
+      <button class="btn btn-sm btn-success" data-confirm="Publish results to all students?"><i class="fas fa-globe me-1"></i>Publish Results</button>
+    </form>
+    {{/unless}}
+    <a href="/admin/exams/{{exam._id}}/edit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit me-1"></i>Edit</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="admin-card p-4">
+      <h6 class="fw-bold mb-3" style="color:var(--green);">Exam Details</h6>
+      <table class="table table-sm table-borderless">
+        <tr><td class="text-muted small">Type</td><td><span class="badge badge-green">{{examTypeLabel exam.type}}</span></td></tr>
+        <tr><td class="text-muted small">Class</td><td>{{exam.classId.nameEnglish}}</td></tr>
+        <tr><td class="text-muted small">Academic Year</td><td>{{exam.academicYear}}</td></tr>
+        <tr><td class="text-muted small">Fee</td><td>{{#if exam.fee}}₹{{exam.fee}}{{else}}Free{{/if}}</td></tr>
+        <tr><td class="text-muted small">Exam Dates</td><td>{{formatDate exam.startDate 'short'}} – {{formatDate exam.endDate 'short'}}</td></tr>
+        <tr><td class="text-muted small">Reg. Deadline</td><td>{{formatDate exam.registrationEndDate 'short'}}</td></tr>
+        <tr><td class="text-muted small">Hall Ticket</td><td>{{formatDate exam.hallTicketDate 'short'}}</td></tr>
+        <tr><td class="text-muted small">Registered</td><td><strong>{{regCount}}</strong> students</td></tr>
+        <tr><td class="text-muted small">Published</td><td><span class="badge {{#if exam.isPublished}}bg-success{{else}}bg-secondary{{/if}}">{{#if exam.isPublished}}Yes{{else}}No{{/if}}</span></td></tr>
+        <tr><td class="text-muted small">Moderation</td><td><span class="badge {{#if exam.moderationApplied}}bg-success{{else}}bg-secondary{{/if}}">{{#if exam.moderationApplied}}Applied{{else}}Not Applied{{/if}}</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="admin-card p-4 mb-3">
+      <h6 class="fw-bold mb-3" style="color:var(--green);">Subjects for {{exam.classId.nameEnglish}}</h6>
+      {{#if subjects.length}}
+      <div class="table-responsive">
+        <table class="table table-sm admin-table mb-0">
+          <thead><tr><th>#</th><th>Subject</th><th>Arabic</th><th>Max Marks</th></tr></thead>
+          <tbody>
+            {{#each subjects}}
+            <tr><td>{{inc @index}}</td><td>{{name}}</td><td style="font-family:Amiri,serif;">{{nameArabic}}</td><td>{{maxMarks}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}<p class="text-muted small">No subjects configured for this class. <a href="/admin/subjects">Add subjects</a>.</p>{{/if}}
+    </div>
+    {{#unless exam.isPublished}}
+    <div class="admin-card p-4">
+      <h6 class="fw-bold mb-3" style="color:var(--green);">Apply Moderation</h6>
+      <p class="text-muted small">Max allowed: 5% of total marks. Only eligible students (≥20% per subject) get moderation.</p>
+      <form id="moderationForm" data-exam-id="{{exam._id}}" data-max-mod="{{modMaxAllowed}}">
+        {{#each subjects}}
+        <div class="row g-2 mb-2 align-items-center">
+          <div class="col-md-6"><small>{{name}}</small></div>
+          <div class="col-md-3"><input type="number" class="form-control form-control-sm" data-subject-id="{{_id}}" min="0" max="{{maxMarks}}" value="0" placeholder="Mod marks"></div>
+          <div class="col-md-3"><small class="text-muted">Max: {{maxMarks}}</small></div>
+        </div>
+        {{/each}}
+        <button type="submit" class="btn btn-gold btn-sm mt-2"><i class="fas fa-calculator me-1"></i>Apply Moderation</button>
+      </form>
+    </div>
+    {{/unless}}
+  </div>
+</div>

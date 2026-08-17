@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-pen-nib me-2" style="color:var(--gold);"></i>Mark Entry – {{exam.title}}</h4>
+  <div class="d-flex gap-2">
+    <button id="saveMarksBtn" class="btn btn-green btn-sm" data-exam-id="{{exam._id}}"><i class="fas fa-save me-1"></i>Save All Marks</button>
+    <a href="/admin/exams/{{exam._id}}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+  </div>
+</div>
+<div class="admin-card p-3 mb-3">
+  <form class="row g-2 align-items-end" method="GET">
+    <div class="col-md-4"><label class="form-label small fw-semibold">Institution</label>
+      <select name="institutionId" class="form-select form-select-sm">
+        <option value="">All Institutions</option>
+        {{#each institutions}}<option value="{{_id}}">{{name}}</option>{{/each}}
+      </select></div>
+    <div class="col-md-4"><label class="form-label small fw-semibold">Search Student</label>
+      <input type="text" name="search" class="form-control form-control-sm" placeholder="Name or Reg No." value="{{filters.search}}"></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-green btn-sm w-100">Filter</button></div>
+  </form>
+</div>
+<div class="admin-card">
+  <div class="table-responsive">
+    <table class="table admin-table mb-0" style="font-size:0.82rem;">
+      <thead>
+        <tr>
+          <th style="min-width:160px;">Student</th>
+          <th style="min-width:100px;">Reg No.</th>
+          {{#each subjects}}<th style="min-width:90px;">{{name}}<br><small class="text-white-50" style="font-size:0.65rem;">Max: {{maxMarks}}</small></th>{{/each}}
+        </tr>
+      </thead>
+      <tbody>
+        {{#each students}}
+        <tr data-student-id="{{_id}}">
+          <td>{{nameEnglish}}</td>
+          <td><span class="badge badge-green" style="font-size:0.7rem;">{{regNumber}}</span></td>
+          {{#each ../subjects}}
+          <td>
+            <input type="number" class="mark-input" data-subject-id="{{_id}}" data-max="{{maxMarks}}" min="0" max="{{maxMarks}}" value="0" style="width:70px;padding:3px 5px;font-size:0.82rem;border:1px solid #ccc;border-radius:5px;">
+            <div><label style="font-size:0.65rem;cursor:pointer;"><input type="checkbox" class="malpractice-check" data-subject-id="{{_id}}"> غش</label></div>
+          </td>
+          {{/each}}
+        </tr>
+        {{else}}<tr><td colspan="20" class="text-center text-muted py-4">No students found for this class.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

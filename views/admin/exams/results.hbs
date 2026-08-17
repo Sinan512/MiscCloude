@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-poll me-2" style="color:var(--gold);"></i>Results – {{exam.title}}</h4>
+  <div class="d-flex gap-2">
+    <a href="/admin/exams/{{exam._id}}/results/pdf" class="btn btn-sm btn-gold"><i class="fas fa-file-pdf me-1"></i>Export PDF</a>
+    <a href="/admin/exams/{{exam._id}}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+  </div>
+</div>
+<!-- Analytics Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="admin-stat"><i class="fas fa-users stat-icon"></i><div class="stat-num">{{analytics.total}}</div><div class="stat-lbl">Total Students</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat gold"><i class="fas fa-check-circle stat-icon"></i><div class="stat-num">{{analytics.passPercent}}%</div><div class="stat-lbl">Pass Percentage</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat"><i class="fas fa-star stat-icon"></i><div class="stat-num">{{analytics.scholarships}}</div><div class="stat-lbl">Scholarship Holders</div></div></div>
+  <div class="col-6 col-md-3"><div class="admin-stat"><i class="fas fa-trophy stat-icon"></i><div class="stat-num">{{analytics.rankHolders}}</div><div class="stat-lbl">Rank Holders</div></div></div>
+</div>
+<!-- Institution Performance -->
+{{#if instPerfArr.length}}
+<div class="admin-card p-3 mb-4">
+  <h6 class="fw-bold mb-3" style="color:var(--green);">Institution-wise Performance</h6>
+  <div class="table-responsive">
+    <table class="table admin-table mb-0">
+      <thead><tr><th>Institution</th><th>Total</th><th>Pass %</th><th>Scholarships</th></tr></thead>
+      <tbody>
+        {{#each instPerfArr}}
+        <tr><td>{{name}}</td><td>{{total}}</td><td><span class="badge {{#if (gte passPercent 80)}}bg-success{{else if (gte passPercent 50)}}bg-warning text-dark{{else}}bg-danger{{/if}}">{{passPercent}}%</span></td><td>{{scholarships}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{/if}}
+<!-- Mark Sheets Table -->
+<div class="admin-card">
+  <div class="table-responsive">
+    <table class="table admin-table mb-0">
+      <thead><tr><th>#</th><th>Reg No.</th><th>Name</th><th>Institution</th><th>Total</th><th>%</th><th>Grade</th><th>Result</th><th>Rank</th><th>Scholar</th></tr></thead>
+      <tbody>
+        {{#each markSheets}}
+        <tr class="{{#if (eq resultStatus 'راسب')}}table-danger{{else if (eq resultStatus 'موقوف')}}table-warning{{/if}}">
+          <td>{{inc @index}}</td>
+          <td><span class="badge badge-green" style="font-size:0.7rem;">{{studentId.regNumber}}</span></td>
+          <td>{{studentId.nameEnglish}}</td>
+          <td style="font-size:0.8rem;">{{institutionId.name}}</td>
+          <td>{{totalMarks}}/{{totalMaxMarks}}</td>
+          <td><strong>{{toFixed percentage 1}}%</strong></td>
+          <td><span class="badge" style="background:var(--green);font-family:Amiri,serif;">{{overallGrade}}</span></td>
+          <td><span class="badge {{#if (eq resultStatus 'ناجح')}}bg-success{{else if (eq resultStatus 'راسب')}}bg-danger{{else}}bg-warning text-dark{{/if}}" style="font-family:Amiri,serif;">{{resultStatus}}</span></td>
+          <td>{{#if rank}}<span class="badge bg-warning text-dark">#{{rank}}</span>{{else}}–{{/if}}</td>
+          <td>{{#if isScholarship}}<i class="fas fa-star text-warning"></i>{{else}}–{{/if}}</td>
+        </tr>
+        {{else}}<tr><td colspan="10" class="text-center text-muted py-4">No results found.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

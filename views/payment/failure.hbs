@@ -1,0 +1,17 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container" style="max-width:520px;">
+    <div class="glass-card p-5 text-center">
+      <div style="width:80px;height:80px;background:linear-gradient(135deg,#dc3545,#e84393);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+        <i class="fas fa-times text-white" style="font-size:2rem;"></i>
+      </div>
+      <h4 class="text-bg-color fw-bold mb-2">Payment Failed</h4>
+      <p class="text-white-60 mb-4">Your payment could not be processed. No amount has been deducted.</p>
+      {{#if txnid}}<p class="text-white-60 small mb-4">Transaction Ref: <code>{{txnid}}</code></p>{{/if}}
+      <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <a href="/student/exams" class="btn btn-gold">Try Again</a>
+        <a href="/student/dashboard" class="btn btn-outline-light">Dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>

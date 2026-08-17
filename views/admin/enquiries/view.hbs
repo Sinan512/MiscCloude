@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0" style="color:var(--green);">Enquiry from {{enquiry.name}}</h4>
+  <a href="/admin/enquiries" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="admin-card p-3">
+      <h6 class="fw-bold mb-3" style="color:var(--green);">Contact Info</h6>
+      <p class="mb-1"><strong>Name:</strong> {{enquiry.name}}</p>
+      <p class="mb-1"><strong>Email:</strong> {{enquiry.email}}</p>
+      <p class="mb-1"><strong>Phone:</strong> {{enquiry.phone}}</p>
+      <p class="mb-1"><strong>Subject:</strong> {{enquiry.subject}}</p>
+      <p class="mb-1"><strong>Date:</strong> {{formatDate enquiry.createdAt}}</p>
+      <p class="mb-0"><strong>Status:</strong> <span class="badge {{#if (eq enquiry.status 'replied')}}bg-success{{else}}bg-warning text-dark{{/if}}">{{enquiry.status}}</span></p>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="admin-card p-3 mb-3">
+      <h6 class="fw-bold mb-2" style="color:var(--green);">Message</h6>
+      <p style="white-space:pre-wrap;line-height:1.8;">{{enquiry.message}}</p>
+    </div>
+    <div class="admin-card p-3">
+      <h6 class="fw-bold mb-2" style="color:var(--green);">Update Status</h6>
+      <form method="POST" action="/admin/enquiries/{{enquiry._id}}/status?_method=PUT" class="admin-form">
+        <div class="mb-2">
+          <select name="status" class="form-select">
+            <option value="read" {{#if (eq enquiry.status 'read')}}selected{{/if}}>Read</option>
+            <option value="replied" {{#if (eq enquiry.status 'replied')}}selected{{/if}}>Replied</option>
+          </select>
+        </div>
+        <div class="mb-2"><label>Admin Reply Notes</label><textarea name="adminReply" class="form-control" rows="3">{{enquiry.adminReply}}</textarea></div>
+        <button type="submit" class="btn btn-green btn-sm">Update</button>
+      </form>
+    </div>
+  </div>
+</div>

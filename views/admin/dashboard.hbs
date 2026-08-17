@@ -1,0 +1,90 @@
+<h4 class="fw-bold mb-4" style="color:var(--green);">
+  <i class="fas fa-tachometer-alt me-2" style="color:var(--gold);"></i>Admin Dashboard
+</h4>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="admin-stat">
+      <i class="fas fa-user-graduate stat-icon"></i>
+      <div class="stat-num">{{stats.totalStudents}}</div>
+      <div class="stat-lbl">Total Students</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="admin-stat gold">
+      <i class="fas fa-university stat-icon"></i>
+      <div class="stat-num">{{stats.totalInstitutions}}</div>
+      <div class="stat-lbl">Institutions</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="admin-stat">
+      <i class="fas fa-chalkboard-teacher stat-icon"></i>
+      <div class="stat-num">{{stats.totalFaculty}}</div>
+      <div class="stat-lbl">Faculty Members</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="admin-stat red">
+      <i class="fas fa-envelope stat-icon"></i>
+      <div class="stat-num">{{stats.newEnquiries}}</div>
+      <div class="stat-lbl">New Enquiries</div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="admin-card p-3">
+      <div class="card-header mb-3"><i class="fas fa-bolt me-2"></i>Quick Actions</div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/admin/students/new"    class="btn btn-sm btn-green"><i class="fas fa-user-plus me-1"></i>Add Student</a>
+        <a href="/admin/faculty/new"     class="btn btn-sm btn-green"><i class="fas fa-user-tie me-1"></i>Add Faculty</a>
+        <a href="/admin/institutions/new" class="btn btn-sm btn-green"><i class="fas fa-university me-1"></i>Add Institution</a>
+        <a href="/admin/exams/new"       class="btn btn-sm btn-gold"><i class="fas fa-file-alt me-1"></i>Create Exam</a>
+        <a href="/admin/events/new"      class="btn btn-sm btn-gold"><i class="fas fa-calendar-plus me-1"></i>Create Event</a>
+        <a href="/admin/analytics"       class="btn btn-sm" style="background:#0d6efd;color:#fff;"><i class="fas fa-chart-bar me-1"></i>Analytics</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Pending Reports -->
+  <div class="col-md-6">
+    <div class="admin-card h-100">
+      <div class="card-header">
+        <i class="fas fa-clipboard-list me-2"></i>Pending Reports
+        <span class="badge bg-warning ms-2">{{stats.pendingReports}}</span>
+      </div>
+      <div class="p-3">
+        {{#if stats.pendingReports}}
+        <p class="text-muted small">{{stats.pendingReports}} monthly report(s) awaiting review.</p>
+        <a href="/admin/reports" class="btn btn-sm btn-green">View Reports</a>
+        {{else}}
+        <p class="text-muted small"><i class="fas fa-check-circle text-success me-1"></i>All reports reviewed.</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Events -->
+  <div class="col-md-6">
+    <div class="admin-card h-100">
+      <div class="card-header">
+        <i class="fas fa-calendar-check me-2"></i>Active Events
+        <span class="badge bg-success ms-2">{{stats.activeEvents}}</span>
+      </div>
+      <div class="p-3">
+        {{#if stats.activeEvents}}
+        <p class="text-muted small">{{stats.activeEvents}} active event(s) currently running.</p>
+        <a href="/admin/events" class="btn btn-sm btn-gold">Manage Events</a>
+        {{else}}
+        <p class="text-muted small">No active events. <a href="/admin/events/new">Create one</a>.</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

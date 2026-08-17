@@ -1,0 +1,24 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0" style="color:var(--green);"><i class="fas fa-clipboard-list me-2" style="color:var(--gold);"></i>Monthly Reports</h5>
+  <a href="/institution/reports/new" class="btn btn-green btn-sm"><i class="fas fa-plus me-1"></i>Submit Report</a>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Month</th><th>Year</th><th>Classes Held</th><th>Students</th><th>Status</th><th>Submitted</th></tr></thead>
+      <tbody>
+        {{#each reports}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td>{{monthName month}}</td>
+          <td>{{year}}</td>
+          <td>{{totalClassesHeld}}/{{totalWorkingDays}}</td>
+          <td>{{studentStrength}}</td>
+          <td><span class="badge {{#if (eq status 'acknowledged')}}bg-success{{else if (eq status 'reviewed')}}bg-info{{else}}bg-warning text-dark{{/if}}">{{status}}</span></td>
+          <td style="font-size:0.8rem;">{{formatDate submittedAt 'short'}}</td>
+        </tr>
+        {{else}}<tr><td colspan="7" class="text-center text-muted py-4">No reports submitted yet.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

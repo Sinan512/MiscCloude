@@ -1,0 +1,14 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-pen-nib me-2" style="color:var(--gold);"></i>Mark Entry</h5>
+<div class="row g-3">
+  {{#each exams}}
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header">{{title}}</div>
+      <div class="p-3">
+        <p class="mb-2 small text-muted">{{academicYear}} · {{classId.nameEnglish}}</p>
+        <a href="/faculty/mark-entry/{{_id}}" class="btn btn-sm btn-gold"><i class="fas fa-pen-nib me-1"></i>Enter Marks</a>
+      </div>
+    </div>
+  </div>
+  {{else}}<div class="col-12"><div class="portal-card p-5 text-center"><p class="text-muted">No active exams for mark entry.</p></div></div>{{/each}}
+</div>

@@ -1,0 +1,4 @@
+cp .env.example .env        # fill in your credentials
+npm install
+node seeds/seed.js          # creates admin + 5 default classes
+npm start                   # runs on port 3000

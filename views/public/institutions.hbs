@@ -1,0 +1,36 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5"><div class="hero-badge">Our Network</div><h2 class="section-title">Institutions</h2></div>
+    {{#if ownCampuses.length}}
+    <h4 class="text-bg-color fw-bold mb-4">Own Campuses</h4>
+    <div class="row g-4 mb-5">
+      {{#each ownCampuses}}
+      <div class="col-md-4">
+        <div class="glass-card p-4 text-center h-100">
+          {{#if logoUrl}}<img src="{{logoUrl}}" class="rounded-circle mb-3" width="80" height="80" style="object-fit:cover;border:3px solid var(--gold);">{{else}}<div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;background:rgba(197,160,89,0.2);"><i class="fas fa-university" style="color:var(--gold);font-size:1.8rem;"></i></div>{{/if}}
+          <h6 class="text-bg-color fw-bold">{{name}}</h6>
+          {{#if nameArabic}}<p style="font-family:Amiri,serif;color:var(--gold-light);font-size:0.95rem;">{{nameArabic}}</p>{{/if}}
+          {{#if address}}<p class="text-white-60 small"><i class="fas fa-map-marker-alt me-1"></i>{{address}}</p>{{/if}}
+          {{#if phone}}<p class="text-white-60 small"><i class="fas fa-phone me-1"></i>{{phone}}</p>{{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#if affiliated.length}}
+    <h4 class="text-bg-color fw-bold mb-4">Affiliated Institutions</h4>
+    <div class="row g-3">
+      {{#each affiliated}}
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-card p-3 d-flex align-items-center gap-3">
+          <div style="width:44px;height:44px;background:rgba(197,160,89,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-school" style="color:var(--gold);"></i></div>
+          <div><p class="text-bg-color fw-semibold mb-0" style="font-size:0.9rem;">{{name}}</p>{{#if address}}<small class="text-white-60">{{address}}</small>{{/if}}</div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#unless ownCampuses.length}}{{#unless affiliated.length}}<div class="text-center py-5"><p class="text-bg-color opacity-60">Institution information will be updated soon.</p></div>{{/unless}}{{/unless}}
+  </div>
+</section>

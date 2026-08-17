@@ -1,0 +1,26 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-file-alt me-2" style="color:var(--gold);"></i>Examinations</h5>
+<div class="row g-3">
+  {{#each exams}}
+  <div class="col-md-6">
+    <div class="portal-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-file-alt me-2"></i>{{title}}</span>
+        <span class="badge bg-light text-dark" style="font-size:0.7rem;">{{examTypeLabel type}}</span>
+      </div>
+      <div class="p-3">
+        <div class="row g-2 mb-3">
+          <div class="col-6"><small class="text-muted">Class</small><p class="mb-0 fw-semibold" style="font-size:0.85rem;">{{classId.nameEnglish}}</p></div>
+          <div class="col-6"><small class="text-muted">Academic Year</small><p class="mb-0 fw-semibold" style="font-size:0.85rem;">{{academicYear}}</p></div>
+          <div class="col-6"><small class="text-muted">Fee</small><p class="mb-0 fw-semibold" style="font-size:0.85rem;">{{#if fee}}₹{{fee}}{{else}}<span class="text-success">Free</span>{{/if}}</p></div>
+          <div class="col-6"><small class="text-muted">Reg. Deadline</small><p class="mb-0 fw-semibold" style="font-size:0.85rem;">{{formatDate registrationEndDate 'short'}}</p></div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-sm btn-green exam-register-btn" data-exam-id="{{_id}}"><i class="fas fa-user-plus me-1"></i>Register</button>
+          <a href="/student/exams/{{_id}}/hallticket" class="btn btn-sm btn-outline-secondary"><i class="fas fa-id-card me-1"></i>Hall Ticket</a>
+          {{#if isPublished}}<a href="/student/exams/{{_id}}/result" class="btn btn-sm btn-gold"><i class="fas fa-poll me-1"></i>Result</a>{{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{else}}<div class="col-12"><div class="portal-card p-5 text-center"><i class="fas fa-file-alt" style="font-size:3rem;color:var(--gold);opacity:0.4;"></i><p class="text-muted mt-3">No exams available at the moment.</p></div></div>{{/each}}
+</div>

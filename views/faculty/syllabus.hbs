@@ -1,0 +1,46 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-book-open me-2" style="color:var(--gold);"></i>Daily Syllabus Log</h5>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-plus me-2"></i>Add Entry</div>
+      <div class="p-3">
+        <form method="POST" action="/faculty/syllabus" class="portal-form">
+          <div class="mb-2"><label class="form-label small fw-semibold">Class *</label>
+            <select name="classId" class="form-select form-select-sm" required>
+              <option value="">Select Class</option>
+              {{#each classes}}<option value="{{_id}}">{{nameEnglish}}</option>{{/each}}
+            </select></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Subject *</label>
+            <select name="subjectId" class="form-select form-select-sm" required>
+              <option value="">Select Subject</option>
+              {{#each subjects}}<option value="{{_id}}">{{name}} ({{classId.nameEnglish}})</option>{{/each}}
+            </select></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Date *</label><input type="date" name="date" class="form-control form-control-sm" required></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Topic Covered *</label><textarea name="topicCovered" class="form-control form-control-sm" rows="3" required></textarea></div>
+          <div class="mb-3"><label class="form-label small fw-semibold">Notes</label><textarea name="notes" class="form-control form-control-sm" rows="2"></textarea></div>
+          <button type="submit" class="btn btn-green btn-sm w-100"><i class="fas fa-save me-1"></i>Save Entry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="portal-card">
+      <div class="card-header"><i class="fas fa-history me-2"></i>Recent Entries</div>
+      <div class="table-responsive">
+        <table class="table portal-table mb-0">
+          <thead><tr><th>Date</th><th>Class</th><th>Subject</th><th>Topic</th></tr></thead>
+          <tbody>
+            {{#each entries}}
+            <tr>
+              <td style="font-size:0.8rem;">{{formatDate date 'short'}}</td>
+              <td>{{classId.nameEnglish}}</td>
+              <td>{{subjectId.name}}</td>
+              <td>{{truncate topicCovered 60}}</td>
+            </tr>
+            {{else}}<tr><td colspan="4" class="text-center text-muted py-4">No entries yet.</td></tr>{{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

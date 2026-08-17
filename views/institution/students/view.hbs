@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h5 class="fw-bold mb-0" style="color:var(--green);">Student Profile</h5>
+  <a href="/institution/students" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-4">
+  <div class="col-md-3 text-center">
+    <div class="portal-card p-3">
+      {{#if student.photoUrl}}<img src="{{student.photoUrl}}" class="rounded-circle mb-3" width="100" height="100" style="object-fit:cover;border:4px solid var(--gold);">
+      {{else}}<div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:100px;height:100px;background:linear-gradient(135deg,var(--green),#1a4d32);"><i class="fas fa-user text-white" style="font-size:2.2rem;"></i></div>{{/if}}
+      <h6 class="fw-bold">{{student.nameEnglish}}</h6>
+      <span class="badge badge-green">{{student.regNumber}}</span>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="portal-card p-4">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="text-muted small">Father's Name</label><p class="fw-semibold mb-1">{{student.fatherName}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Class</label><p class="fw-semibold mb-1">{{student.classId.nameEnglish}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Place</label><p class="fw-semibold mb-1">{{student.placeEnglish}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Contact</label><p class="fw-semibold mb-1">{{student.contactNumber}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Date of Birth</label><p class="fw-semibold mb-1">{{formatDate student.dob}}</p></div>
+        <div class="col-md-6"><label class="text-muted small">Admission Year</label><p class="fw-semibold mb-1">{{student.admissionYear}}</p></div>
+      </div>
+    </div>
+  </div>
+</div>

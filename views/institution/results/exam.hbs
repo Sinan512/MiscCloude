@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0" style="color:var(--green);">{{exam.title}} – Results</h5>
+  <a href="/institution/results" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="portal-stat"><div class="s-num">{{analytics.total}}</div><div class="s-lbl">Students</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat gold"><div class="s-num">{{analytics.passPercent}}%</div><div class="s-lbl">Pass Rate</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat"><div class="s-num">{{analytics.passed}}</div><div class="s-lbl">Passed</div></div></div>
+  <div class="col-6 col-md-3"><div class="portal-stat info"><div class="s-num">{{analytics.scholarships}}</div><div class="s-lbl">Scholarships</div></div></div>
+</div>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Reg No.</th><th>Name</th><th>Total</th><th>%</th><th>Grade</th><th>Result</th></tr></thead>
+      <tbody>
+        {{#each markSheets}}
+        <tr class="{{#if (eq resultStatus 'راسب')}}table-danger{{/if}}">
+          <td>{{inc @index}}</td>
+          <td><span class="badge badge-green" style="font-size:0.7rem;">{{studentId.regNumber}}</span></td>
+          <td>{{studentId.nameEnglish}}</td>
+          <td>{{totalMarks}}/{{totalMaxMarks}}</td>
+          <td>{{toFixed percentage 1}}%</td>
+          <td><span class="badge" style="background:var(--green);font-family:Amiri,serif;">{{overallGrade}}</span></td>
+          <td><span class="badge {{#if (eq resultStatus 'ناجح')}}bg-success{{else if (eq resultStatus 'راسب')}}bg-danger{{else}}bg-warning text-dark{{/if}}" style="font-family:Amiri,serif;">{{resultStatus}}</span></td>
+        </tr>
+        {{else}}<tr><td colspan="7" class="text-center text-muted py-4">No results.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

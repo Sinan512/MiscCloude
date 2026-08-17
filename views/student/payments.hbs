@@ -1,0 +1,21 @@
+<h5 class="fw-bold mb-4" style="color:var(--green);"><i class="fas fa-receipt me-2" style="color:var(--gold);"></i>Payment History</h5>
+<div class="portal-card">
+  <div class="table-responsive">
+    <table class="table portal-table mb-0">
+      <thead><tr><th>#</th><th>Transaction ID</th><th>Purpose</th><th>Amount</th><th>Status</th><th>Date</th><th>Receipt</th></tr></thead>
+      <tbody>
+        {{#each payments}}
+        <tr>
+          <td>{{inc @index}}</td>
+          <td><code style="font-size:0.78rem;">{{txnId}}</code></td>
+          <td><span class="badge badge-green">{{purpose}}</span></td>
+          <td>₹{{amount}}</td>
+          <td><span class="badge bg-{{paymentBadge status}}">{{status}}</span></td>
+          <td style="font-size:0.8rem;">{{formatDate paidAt 'short'}}</td>
+          <td><a href="/student/payments/{{_id}}/receipt" class="btn btn-sm btn-outline-secondary"><i class="fas fa-file-pdf"></i></a></td>
+        </tr>
+        {{else}}<tr><td colspan="7" class="text-center text-muted py-4">No payments yet.</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
