@@ -1,0 +1,49 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="hero-badge">Research & Writing</div>
+      <h2 class="section-title">Journals &amp; Publications</h2>
+      <p class="text-bg-color opacity-75 mx-auto" style="max-width:640px;">
+        Peer-reviewed articles, research notes and academic writing published by MISC students, faculty and affiliated scholars.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {{#each articles}}
+      <div class="col-md-6 col-lg-4">
+        <div class="article-card h-100">
+          {{#if coverImageUrl}}
+          <img src="{{coverImageUrl}}" class="card-img-top" alt="{{title}}">
+          {{else}}
+          <div class="card-img-top d-flex align-items-center justify-content-center" style="height:160px;background:linear-gradient(135deg,var(--green),#1a4d32);">
+            <i class="fas fa-book-open text-white" style="font-size:2.5rem;opacity:0.3;"></i>
+          </div>
+          {{/if}}
+          <div class="card-body">
+            {{#if category}}<span class="badge mb-1" style="background:var(--gold)!important;">{{category}}</span>{{/if}}
+            <h6 class="card-title mt-1">{{truncate title 70}}</h6>
+            {{#if excerpt}}<p class="card-text">{{truncate excerpt 100}}</p>{{/if}}
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <small class="text-white-60">
+              {{#if authorName}}{{authorName}}{{/if}}
+              {{#if publishedDate}} &middot; {{formatDate publishedDate}}{{/if}}
+            </small>
+            <a href="/journal/{{slug}}" class="btn btn-sm btn-gold py-1 px-2" style="font-size:0.75rem;">Read</a>
+          </div>
+        </div>
+      </div>
+      {{else}}
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-book-open mb-3" style="color:var(--gold);font-size:2.2rem;opacity:0.6;"></i>
+        <p class="text-bg-color opacity-60 mb-0">No publications have been released yet. Please check back soon.</p>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/journal" class="btn btn-gold px-4">Browse the full journal archive</a>
+    </div>
+  </div>
+</section>

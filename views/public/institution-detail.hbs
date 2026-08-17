@@ -1,0 +1,77 @@
+<script>document.body.classList.add('public-body');</script>
+<section class="py-5">
+  <div class="container">
+    <nav class="mb-4" aria-label="breadcrumb">
+      <a href="/institutions" class="text-white-60 text-decoration-none small">
+        <i class="fas fa-arrow-left me-1"></i> Back to Institutions
+      </a>
+    </nav>
+
+    <div class="glass-card p-4 p-md-5 mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+        {{#if institution.logoUrl}}
+        <img src="{{institution.logoUrl}}" alt="{{institution.name}} logo" class="rounded-circle" width="110" height="110" style="object-fit:cover;border:3px solid var(--gold);">
+        {{else}}
+        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:110px;height:110px;background:rgba(197,160,89,0.2);flex-shrink:0;">
+          <i class="fas fa-university" style="color:var(--gold);font-size:2.4rem;"></i>
+        </div>
+        {{/if}}
+        <div class="text-center text-md-start">
+          <span class="badge mb-2" style="background:var(--gold)!important;">
+            {{#if (eq institution.type "own")}}Own Campus{{else}}Affiliated Institution{{/if}}
+          </span>
+          <h3 class="text-bg-color fw-bold mb-1">{{institution.name}}</h3>
+          {{#if institution.nameArabic}}
+          <p class="mb-1" style="font-family:Amiri,serif;color:var(--gold-light);font-size:1.15rem;">{{institution.nameArabic}}</p>
+          {{/if}}
+          {{#if institution.code}}<p class="text-white-60 small mb-0">Institution Code: {{institution.code}}</p>{{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="glass-card p-4 h-100">
+          <h6 class="text-bg-color fw-bold mb-3"><i class="fas fa-circle-info me-2" style="color:var(--gold);"></i>Contact Details</h6>
+          <ul class="list-unstyled mb-0">
+            {{#if institution.address}}
+            <li class="text-white-60 mb-2"><i class="fas fa-map-marker-alt me-2" style="color:var(--gold);"></i>{{institution.address}}</li>
+            {{/if}}
+            {{#if institution.phone}}
+            <li class="text-white-60 mb-2"><i class="fas fa-phone me-2" style="color:var(--gold);"></i><a href="tel:{{institution.phone}}" class="text-white-60 text-decoration-none">{{institution.phone}}</a></li>
+            {{/if}}
+            {{#if institution.email}}
+            <li class="text-white-60 mb-2"><i class="fas fa-envelope me-2" style="color:var(--gold);"></i><a href="mailto:{{institution.email}}" class="text-white-60 text-decoration-none">{{institution.email}}</a></li>
+            {{/if}}
+            {{#if institution.principalName}}
+            <li class="text-white-60 mb-2"><i class="fas fa-user-tie me-2" style="color:var(--gold);"></i>Principal: {{institution.principalName}}</li>
+            {{/if}}
+            {{#unless institution.address}}{{#unless institution.phone}}{{#unless institution.email}}
+            <li class="text-white-60">Contact information will be updated soon.</li>
+            {{/unless}}{{/unless}}{{/unless}}
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="glass-card p-4 h-100">
+          <h6 class="text-bg-color fw-bold mb-3"><i class="fas fa-graduation-cap me-2" style="color:var(--gold);"></i>Courses Offered</h6>
+          {{#if institution.courses.length}}
+          <div class="d-flex flex-wrap gap-2">
+            {{#each institution.courses}}
+            <span class="badge rounded-pill" style="background:rgba(197,160,89,0.18);color:var(--gold-light);font-weight:500;padding:0.5rem 0.85rem;">{{this}}</span>
+            {{/each}}
+          </div>
+          {{else}}
+          <p class="text-white-60 mb-0">Course details will be published shortly.</p>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/contact" class="btn btn-gold px-4 me-2">Enquire About Admission</a>
+      <a href="/institutions" class="btn btn-outline-light px-4">All Institutions</a>
+    </div>
+  </div>
+</section>
